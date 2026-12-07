@@ -1,5 +1,6 @@
 ﻿using CryptoExchange.Net.Clients;
 using CryptoExchange.Net.Interfaces.Clients;
+using CryptoExchange.Net.OrderBook.V2.Interfaces;
 using CryptoExchange.Net.SharedApis;
 using Kraken.Net;
 using Kraken.Net.Clients;
@@ -72,6 +73,7 @@ namespace Microsoft.Extensions.DependencyInjection
             }).SetHandlerLifetime(Timeout.InfiniteTimeSpan);
             services.Add(new ServiceDescriptor(typeof(IKrakenSocketClient), x => { return new KrakenSocketClient(x.GetRequiredService<IOptions<KrakenSocketOptions>>(), x.GetRequiredService<ILoggerFactory>()); }, socketClientLifeTime ?? ServiceLifetime.Singleton));
 
+            services.AddTransient<IClientOrderBookFactory, KrakenClientOrderBookFactory>();
             services.AddTransient<IKrakenOrderBookFactory, KrakenOrderBookFactory>();
             services.AddTransient<IKrakenTrackerFactory, KrakenTrackerFactory>();
             services.AddTransient<ITrackerFactory, KrakenTrackerFactory>();

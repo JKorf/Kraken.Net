@@ -35,7 +35,8 @@ namespace Kraken.Net.Clients.SpotApi
                 SubscribeKlineOptions,
                 SubscribeSpotOrderOptions,
                 PlaceSpotOrderOptions,
-                CancelSpotOrderOptions
+                CancelSpotOrderOptions,
+                SubscribeIncrementalOrderBookOptions
             );
         }
 

@@ -36,7 +36,8 @@ namespace Kraken.Net.Clients.FuturesApi
                 SubscribeBalanceOptions,
                 SubscribeFuturesOrderOptions,
                 SubscribeUserTradeOptions,
-                SubscribePositionOptions
+                SubscribePositionOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 
