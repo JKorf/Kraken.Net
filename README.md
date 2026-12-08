@@ -247,6 +247,14 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 8.10.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added Spot Shared API SubscribeIncrementalOrderBookOptions implementations
+    * Added Futures Shared API SubscribeIncrementalOrderBookOptions implementations
+    * Added KrakenClientOrderBookFactory and IClientOrderBookFactory DI service
+    * Updated default Shared API order book limits to the max available limit
+    * Removed deprecated FuturesApi WithdrawToSpotWalletAsync method, use TransferAsync instead
+
 * Version 8.9.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Added Futures liquidation ledger types
