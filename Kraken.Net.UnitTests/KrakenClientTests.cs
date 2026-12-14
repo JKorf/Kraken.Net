@@ -244,5 +244,15 @@ namespace Kraken.Net.UnitTests
 
             Assert.That(unsupported, Is.Empty);
         }
+
+        [TestCase("BTC", "XBT")]
+        [TestCase("DOGE", "XDG")]
+        [TestCase("XNO", "NANO")]
+        public void TestAssetAliases(string commonName, string exchangeName)
+        {
+            Assert.That(KrakenExchange.AssetAliases.CommonToExchangeName(commonName), Is.EqualTo(exchangeName));
+            Assert.That(KrakenExchange.AssetAliases.ExchangeToCommonName(exchangeName), Is.EqualTo(commonName));
+            Assert.That(KrakenExchange.FormatSymbol(commonName, "EUR", TradingMode.Spot), Is.EqualTo(exchangeName + "EUR"));
+        }
     }
 }
