@@ -247,6 +247,17 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 8.11.0 - 15 Dec 2026
+    * Updated CryptoExchange.Net to version 13.8.0
+    * Added UnifiedApi websocket implementation of the Unified websocket API
+    * Added Strategy endpoints to REST SpotApi
+    * Added Delisted to AssetStatus Enum
+    * Added SyntheticPair to AssetClass Enum
+    * Added BrokerId option to client options
+    * Added XNO to NANO to AssetAliases
+    * Updated SpotApi.Trading.GetUserTradesAsync parameters
+    * Updated SpotApi.Account.GetLedgerInfoAsync endpoint parameters
+
 * Version 8.10.0 - 08 Dec 2026
     * Updated CryptoExchange.Net to v13.6.0
     * Added Spot Shared API SubscribeIncrementalOrderBookOptions implementations
