@@ -1,0 +1,32 @@
+POST
+/0/private/GetClosedStrategies
+true
+BodyParams: {"asset_class":"forex","strategy_type":"twap","status":"cancelled","start":1893456000,"end":1893459600,"query_time_mode":"close","limit":10,"cursor":"page2"}
+{
+  "error": [],
+  "result": {
+    "closed": [
+      {
+        "strategy_id": "AS98765-FGHIJ-654321",
+        "status": "cancelled",
+        "details": {
+          "strategy_type": "twap",
+          "asset_class": "forex",
+          "symbol": "BTC/USD",
+          "side": "buy",
+          "ordertype": "limit",
+          "volume": "1.5",
+          "price": "67000",
+          "starttm": "1893456000",
+          "expiretm": "1893459600",
+          "filled_volume": "0.5",
+          "avg_price": "66000",
+          "total_cost": "33000",
+          "total_fee": "20"
+        },
+        "reason": "userRequested"
+      }
+    ],
+    "next_cursor": "page3"
+  }
+}

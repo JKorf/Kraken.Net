@@ -1,0 +1,10 @@
+POST
+/0/private/CancelStrategy
+true
+BodyParams: {"strategy_id":"AS12345-ABCDE-123456"}
+{
+  "error": [],
+  "result": {
+    "strategy_id": "AS12345-ABCDE-123456"
+  }
+}

@@ -1,0 +1,10 @@
+POST
+/0/private/AddStrategy
+true
+BodyParams: {"strategy_type":"twap","asset_class":"forex","symbol":"ETH/USD","side":"sell","ordertype":"market","volume":"2","expiretm":"1893459600","validate":true}
+{
+  "error": [],
+  "result": {
+    "strategy_id": ""
+  }
+}

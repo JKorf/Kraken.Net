@@ -1,0 +1,10 @@
+POST
+/0/private/AddStrategy
+true
+BodyParams: {"strategy_type":"twap","asset_class":"forex","symbol":"BTC/USD","side":"buy","ordertype":"limit","volume":"1.5","price":"67000","starttm":"1893456000","expiretm":"1893459600"}
+{
+  "error": [],
+  "result": {
+    "strategy_id": "AS12345-ABCDE-123456"
+  }
+}

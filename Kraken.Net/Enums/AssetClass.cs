@@ -17,6 +17,11 @@ namespace Kraken.Net.Enums
         /// ["<c>forex</c>"] Forex
         /// </summary>
         [Map("forex")]
-        Forex
+        Forex,
+        /// <summary>
+        /// ["<c>synthetic_pair</c>"] Synthetic pair
+        /// </summary>
+        [Map("synthetic_pair")]
+        SyntheticPair
     }
 }
