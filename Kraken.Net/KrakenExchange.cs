@@ -69,6 +69,7 @@ namespace Kraken.Net
             [
                 new AssetAlias("XBT", "BTC"),
                 new AssetAlias("XDG", "DOGE"),
+                new AssetAlias("NANO", "XNO"),
 
                 new AssetAlias("USD", SharedSymbol.UsdOrStable.ToUpperInvariant(), AliasType.OnlyToExchange)
             ]
