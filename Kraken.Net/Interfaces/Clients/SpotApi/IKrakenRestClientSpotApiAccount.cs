@@ -87,8 +87,10 @@ namespace Kraken.Net.Interfaces.Clients.SpotApi
         /// <param name="assetClass">["<c>aClass</c>"] Filter by asset class</param>
         /// <param name="startTime">["<c>start</c>"] Return data after this time</param>
         /// <param name="endTime">["<c>end</c>"] Return data before this time</param>
-        /// <param name="resultOffset">["<c>ofs</c>"] Offset the results by</param>
+        /// <param name="rebaseMultiplier">["<c>ofs</c>"] Optional parameter for viewing xStocks data</param>
         /// <param name="accountId">["<c>account_id</c>"] Account ID to get ledger info for</param>
+        /// <param name="withCursor">["<c>with_cursor</c>"] Whether to use cursor based pagination</param>
+        /// <param name="cursor">["<c>cursor</c>"] Cursor for pagination</param>
         /// <param name="twoFactorPassword">["<c>otp</c>"] Password or authentication app code if enabled</param>
         /// <param name="ct">Cancellation token</param>
         /// <returns>Ledger entries page</returns>
@@ -96,10 +98,12 @@ namespace Kraken.Net.Interfaces.Clients.SpotApi
             IEnumerable<string>? assets = null,
             IEnumerable<LedgerEntryType>? entryTypes = null,
             AClass? assetClass = null,
-            DateTime? startTime = null,
-            DateTime? endTime = null, 
-            int? resultOffset = null,
             string? accountId = null,
+            RebaseMultiplier? rebaseMultiplier = null,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
+            bool? withCursor = null,
+            string? cursor = null,
             string? twoFactorPassword = null,
             CancellationToken ct = default);
 

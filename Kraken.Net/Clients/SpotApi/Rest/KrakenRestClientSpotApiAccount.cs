@@ -105,10 +105,12 @@ namespace Kraken.Net.Clients.SpotApi
             IEnumerable<string>? assets = null, 
             IEnumerable<LedgerEntryType>? entryTypes = null, 
             AClass? assetClass = null,
-            DateTime? startTime = null,
-            DateTime? endTime = null, 
-            int? resultOffset = null, 
             string? accountId = null,
+            RebaseMultiplier? rebaseMultiplier = null,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
+            bool? withCursor = null,
+            string? cursor = null,
             string? twoFactorPassword = null,
             CancellationToken ct = default)
         {
@@ -117,8 +119,10 @@ namespace Kraken.Net.Clients.SpotApi
             bodyParameters.Add("type", entryTypes != null ? string.Join(",", entryTypes.Select(EnumConverter.GetString)) : null);
             bodyParameters.Add("start", DateTimeConverter.ConvertToSeconds(startTime));
             bodyParameters.Add("end", DateTimeConverter.ConvertToSeconds(endTime));
-            bodyParameters.Add("ofs", resultOffset);
             bodyParameters.Add("aClass", assetClass);
+            bodyParameters.Add("rebase_multiplier", rebaseMultiplier);
+            bodyParameters.Add("with_cursor", withCursor);
+            bodyParameters.Add("cursor", cursor);
             bodyParameters.Add("otp", twoFactorPassword ?? _baseClient.ClientOptions.StaticTwoFactorAuthenticationPassword);
             var queryParameters = new Parameters(KrakenExchange._parameterSerializationSettings);
             queryParameters.Add("account_id", accountId);
