@@ -260,9 +260,9 @@ namespace Kraken.Net.Clients.SpotApi
             => GetSpotUserTradeHistoryAsync(request, nextPageToken, ct);
         GetSpotUserTradeHistoryOptions ISpotOrderRestClient.GetSpotUserTradesOptions => GetSpotUserTradeHistoryOptions;
 
-        public GetSpotUserTradeHistoryOptions GetSpotUserTradeHistoryOptions { get; } = new GetSpotUserTradeHistoryOptions(_exchangeName, false, true, true, 50)
+        public GetSpotUserTradeHistoryOptions GetSpotUserTradeHistoryOptions { get; } = new GetSpotUserTradeHistoryOptions(_exchangeName, false, true, true, 100)
         {
-            RequestNotes = "Request always returns up to 50 results"
+            RequestNotes = "Request always returns up to 100 results"
         };
         public async Task<HttpResult<SharedUserTrade[]>> GetSpotUserTradeHistoryAsync(GetUserTradesRequest request, PageRequest? pageRequest, CancellationToken ct)
         {
@@ -270,7 +270,7 @@ namespace Kraken.Net.Clients.SpotApi
             if (validationError != null)
                 return HttpResult.Fail<SharedUserTrade[]>(Exchange, validationError);
 
-            int limit = request.Limit ?? 50;
+            int limit = request.Limit ?? 100;
             var direction = DataDirection.Descending;
             var pageParams = Pagination.GetPaginationParameters(direction, limit, request.StartTime, request.EndTime ?? DateTime.UtcNow, pageRequest);
 
@@ -278,13 +278,14 @@ namespace Kraken.Net.Clients.SpotApi
             var result = await _api.Trading.GetUserTradesAsync(
                 startTime: pageParams.StartTime,
                 endTime: pageParams.EndTime,
-                resultOffset: pageParams.Offset,
+                cursor: pageParams.Cursor,
+                withCursor: true,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedUserTrade[]>(result);
 
             var nextPageRequest = Pagination.GetNextPageRequest(
-                     () => Pagination.NextPageFromOffset(pageParams, result.Data.Trades.Count),
+                     () => result.Data.Cursor?.Next == null ? null : Pagination.NextPageFromCursor(result.Data.Cursor.Next),
                      result.Data.Trades.Count,
                      result.Data.Trades.Select(x => x.Value.Timestamp),
                      request.StartTime,

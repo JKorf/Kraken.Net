@@ -148,16 +148,14 @@ namespace Kraken.Net.Clients.SpotApi
 
         /// <inheritdoc />
         public async Task<HttpResult<KrakenUserTradesPage>> GetUserTradesAsync(
-            DateTime? startTime = null,
-            DateTime? endTime = null, 
-            int? resultOffset = null, 
-            bool? consolidateTaker = null, 
-            string? accountId = null, 
-            string? type = null,
-            bool? withoutCount = null,
-            bool? ledgers = null,
-            string? aclass = null,
             string? symbol = null,
+            bool? consolidateTaker = null, 
+            string? accountId = null,
+            TradeTypeFilter? type = null,
+            AssetClassFilter? aclass = null,
+            RebaseMultiplier? rebaseMultiplier = null,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
             int? limit = null,
             bool? withCursor = null,
             string? cursor = null,
@@ -166,16 +164,13 @@ namespace Kraken.Net.Clients.SpotApi
         {
             var parameters = new Parameters(KrakenExchange._parameterSerializationSettings);
             parameters.Add("trades", true);
+            parameters.Add("consolidate_taker", consolidateTaker);
+            parameters.Add("type", type);
+            parameters.Add("aclass", aclass);
+            parameters.Add("rebase_multiplier", rebaseMultiplier);
+            parameters.Add("pair", symbol);
             parameters.Add("start", DateTimeConverter.ConvertToSeconds(startTime));
             parameters.Add("end", DateTimeConverter.ConvertToSeconds(endTime));
-            parameters.Add("ofs", resultOffset);
-            parameters.Add("consolidate_taker", consolidateTaker);
-
-            parameters.Add("type", type);
-            parameters.Add("without_count", withoutCount);
-            parameters.Add("ledgers", ledgers);
-            parameters.Add("aclass", aclass);
-            parameters.Add("pair", symbol);
             parameters.Add("limit", limit);
             parameters.Add("with_cursor", withCursor);
             parameters.Add("cursor", cursor);
