@@ -102,7 +102,8 @@ namespace Kraken.Net.Clients.SpotApi
 
         /// <inheritdoc />
         public async Task<HttpResult<KrakenLedgerPage>> GetLedgerInfoAsync(
-            IEnumerable<string>? assets = null, 
+            IEnumerable<string>? assets = null,
+            KrakenAssetFilter[]? extendedAssetFilter = null,
             IEnumerable<LedgerEntryType>? entryTypes = null, 
             AClass? assetClass = null,
             string? accountId = null,
@@ -114,8 +115,12 @@ namespace Kraken.Net.Clients.SpotApi
             string? twoFactorPassword = null,
             CancellationToken ct = default)
         {
+            if (assets != null && extendedAssetFilter != null)
+                throw new ArgumentException("Either assets or extendedAssetFilter can be provided");
+
             var bodyParameters = new Parameters(KrakenExchange._parameterSerializationSettings);
-            bodyParameters.Add("asset", assets != null ? string.Join(",", assets) : null);
+            bodyParameters.AddCommaSeparated("asset", assets);
+            bodyParameters.AddArray("asset", extendedAssetFilter);
             bodyParameters.Add("type", entryTypes != null ? string.Join(",", entryTypes.Select(EnumConverter.GetString)) : null);
             bodyParameters.Add("start", DateTimeConverter.ConvertToSeconds(startTime));
             bodyParameters.Add("end", DateTimeConverter.ConvertToSeconds(endTime));
@@ -127,7 +132,7 @@ namespace Kraken.Net.Clients.SpotApi
             var queryParameters = new Parameters(KrakenExchange._parameterSerializationSettings);
             queryParameters.Add("account_id", accountId);
 
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/Ledgers", KrakenExchange.RateLimiter.SpotRest, 1, true);
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/Ledgers", KrakenExchange.RateLimiter.SpotRest, 1, true, requestBodyFormat: RequestBodyFormat.Json);
             var result = await _baseClient.SendAsync<KrakenLedgerPage>(request, queryParameters, bodyParameters, ct).ConfigureAwait(false);
             if (result.Success)
             {

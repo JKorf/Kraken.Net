@@ -55,6 +55,7 @@ namespace Kraken.Net.Converters
     [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenSocketReplaceOrderResult>))]
     [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenStreamCancelAllResult>))]
     [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenCancelAfterResult>))]
+    [JsonSerializable(typeof(KrakenAssetFilter[]))]
 
     // End manual defined attributes
 

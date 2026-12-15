@@ -83,6 +83,7 @@ namespace Kraken.Net.Interfaces.Clients.SpotApi
         /// </para>
         /// </summary>
         /// <param name="assets">["<c>asset</c>"] Filter list by asset names, for example `USDT`</param>
+        /// <param name="extendedAssetFilter">["<c>asset</c>"] Filter list by extended asset names and classes</param>
         /// <param name="entryTypes">["<c>type</c>"] Filter list by entry types</param>
         /// <param name="assetClass">["<c>aClass</c>"] Filter by asset class</param>
         /// <param name="startTime">["<c>start</c>"] Return data after this time</param>
@@ -96,6 +97,7 @@ namespace Kraken.Net.Interfaces.Clients.SpotApi
         /// <returns>Ledger entries page</returns>
         Task<HttpResult<KrakenLedgerPage>> GetLedgerInfoAsync(
             IEnumerable<string>? assets = null,
+            KrakenAssetFilter[]? extendedAssetFilter = null,
             IEnumerable<LedgerEntryType>? entryTypes = null,
             AClass? assetClass = null,
             string? accountId = null,
