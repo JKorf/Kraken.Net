@@ -1,0 +1,21 @@
+> {"method":"subscribe","params":{"channel":"ledgers","token":"123"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"ledgers"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "ledgers",
+  "type": "update",
+  "data": [
+    {
+      "ledger_id": "L123",
+      "timestamp": "2026-03-12T10:15:30.123Z",
+      "type": "deposit",
+      "asset": "USD",
+      "wallet_type": "spot",
+      "wallet_id": "main",
+      "amount": 100,
+      "fee": 0,
+      "balance": 500,
+      "asset_class": "spot"
+    }
+  ]
+}

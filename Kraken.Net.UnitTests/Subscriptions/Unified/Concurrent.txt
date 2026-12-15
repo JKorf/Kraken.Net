@@ -1,0 +1,6 @@
+>1 {"method":"subscribe","params":{"channel":"ohlc","asset_class":"derivatives","symbol":["PF_ETHUSD"],"interval":60},"req_id":"|*|"}
+>2 {"method":"subscribe","params":{"channel":"ohlc","asset_class":"derivatives","symbol":["PF_ETHUSD"],"interval":1440},"req_id":"|*|"}
+<1 {"method":"subscribe","result":{"channel":"ohlc","asset_class":"derivatives","symbol":"PF_ETHUSD","interval":60},"success":true,"req_id":|req_id|}
+<2 {"method":"subscribe","result":{"channel":"ohlc","asset_class":"derivatives","symbol":"PF_ETHUSD","interval":1440},"success":true,"req_id":|req_id|}
+=1 {"channel":"ohlc","asset_class":"derivatives","type":"update","data":[{"symbol":"PF_ETHUSD","interval":60,"timestamp":"2026-03-12T10:15:30Z"}]}
+=2 {"channel":"ohlc","asset_class":"derivatives","type":"update","data":[{"symbol":"PF_ETHUSD","interval":1440,"timestamp":"2026-03-12T10:15:30Z"}]}

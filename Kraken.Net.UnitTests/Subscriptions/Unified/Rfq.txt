@@ -1,0 +1,21 @@
+> {"method":"subscribe","params":{"channel":"rfqs","asset_class":"derivatives"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"rfqs","asset_class":"derivatives"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "rfqs",
+  "asset_class": "derivatives",
+  "type": "snapshot",
+  "data": [
+    {
+      "rfq_id": "RFQ123",
+      "legs": [
+        {
+          "size": 2,
+          "symbol": "PF_ETHUSD"
+        }
+      ],
+      "expiry": "2026-03-12T10:15:30.123Z",
+      "status": "open"
+    }
+  ]
+}

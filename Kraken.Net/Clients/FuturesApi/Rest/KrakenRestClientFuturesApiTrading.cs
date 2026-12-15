@@ -126,6 +126,8 @@ namespace Kraken.Net.Clients.FuturesApi
             parameters.Add("trailingStopDeviationUnit", EnumConverter.GetString(trailingStopDeviationUnit));
             parameters.Add("trailingStopMaxDeviation", trailingStopMaxDeviation?.ToString(CultureInfo.InvariantCulture));
             parameters.Add("triggerSignal", EnumConverter.GetString(triggerSignal));
+            if (LibraryHelpers.TryGetClientReference(() => _baseClient.ClientOptions.BrokerId, "Kraken", null, out var brokerId))
+                parameters.Add("broker", brokerId);
 
             var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "derivatives/api/v3/sendorder", KrakenExchange.RateLimiter.FuturesApi, 10, true);
             var result = await _baseClient.SendAsync<KrakenFuturesOrderPlaceResult, KrakenFuturesOrderResult>(request, parameters, ct).ConfigureAwait(false);

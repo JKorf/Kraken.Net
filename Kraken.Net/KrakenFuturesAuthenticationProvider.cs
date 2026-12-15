@@ -2,8 +2,6 @@
 using CryptoExchange.Net.Sockets;
 using CryptoExchange.Net.Sockets.Default;
 using Kraken.Net.Clients.FuturesApi;
-using Kraken.Net.Interfaces.Clients.FuturesApi;
-using Kraken.Net.Objects;
 using Kraken.Net.Objects.Sockets.Queries;
 using System.Security.Cryptography;
 using System.Text;

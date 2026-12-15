@@ -1,4 +1,3 @@
-using Kraken.Net.Enums;
 using Kraken.Net.Objects.Models.Futures;
 
 namespace Kraken.Net.Interfaces.Clients.FuturesApi

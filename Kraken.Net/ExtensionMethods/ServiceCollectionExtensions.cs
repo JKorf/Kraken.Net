@@ -1,13 +1,9 @@
-﻿using CryptoExchange.Net.Clients;
-using CryptoExchange.Net.Interfaces.Clients;
-using CryptoExchange.Net.OrderBook.V2.Interfaces;
+﻿using CryptoExchange.Net.OrderBook.V2.Interfaces;
 using CryptoExchange.Net.SharedApis;
 using Kraken.Net;
 using Kraken.Net.Clients;
 using Kraken.Net.Interfaces;
 using Kraken.Net.Interfaces.Clients;
-using Kraken.Net.Interfaces.Clients.FuturesApi;
-using Kraken.Net.Interfaces.Clients.SpotApi;
 using Kraken.Net.Objects.Options;
 using Kraken.Net.SymbolOrderBooks;
 using Microsoft.Extensions.Configuration;

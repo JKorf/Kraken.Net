@@ -1,7 +1,7 @@
 ﻿using CryptoExchange.Net.Interfaces.Clients;
-using CryptoExchange.Net.Objects.Options;
 using Kraken.Net.Interfaces.Clients.FuturesApi;
 using Kraken.Net.Interfaces.Clients.SpotApi;
+using Kraken.Net.Interfaces.Clients.UnifiedApi;
 
 namespace Kraken.Net.Interfaces.Clients
 {
@@ -20,5 +20,10 @@ namespace Kraken.Net.Interfaces.Clients
         /// </summary>
         /// <see cref="IKrakenSocketClientFuturesApi"/>
         IKrakenSocketClientFuturesApi FuturesApi { get; }
+        /// <summary>
+        /// Unified Api
+        /// </summary>
+        /// <see cref="IKrakenSocketClientUnifiedApi"/>
+        IKrakenSocketClientUnifiedApi UnifiedApi { get; }
     }
 }

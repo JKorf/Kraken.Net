@@ -1,7 +1,5 @@
 using Kraken.Net.Objects.Models.Futures;
 using Kraken.Net.Interfaces.Clients.FuturesApi;
-using Kraken.Net.Enums;
-using CryptoExchange.Net.Objects.Errors;
 
 namespace Kraken.Net.Clients.FuturesApi
 {

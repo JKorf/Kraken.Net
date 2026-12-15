@@ -1,17 +1,12 @@
 using CryptoExchange.Net.Clients;
-using CryptoExchange.Net.Converters.MessageParsing;
 using CryptoExchange.Net.Converters.MessageParsing.DynamicConverters;
 using CryptoExchange.Net.Objects.Sockets;
 using CryptoExchange.Net.SharedApis;
-using CryptoExchange.Net.Sockets;
-using CryptoExchange.Net.Sockets.Default;
 using Kraken.Net.Clients.MessageHandlers;
-using Kraken.Net.Clients.SpotApi;
 using Kraken.Net.Interfaces.Clients.FuturesApi;
 using Kraken.Net.Objects;
 using Kraken.Net.Objects.Models.Socket.Futures;
 using Kraken.Net.Objects.Options;
-using Kraken.Net.Objects.Sockets.Queries;
 using Kraken.Net.Objects.Sockets.Subscriptions.Futures;
 using Kraken.Net.Objects.Sockets.Subscriptions.Spot;
 using System.Net.WebSockets;

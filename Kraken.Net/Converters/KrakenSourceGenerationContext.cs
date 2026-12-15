@@ -4,10 +4,34 @@ using Kraken.Net.Objects.Models;
 using Kraken.Net.Objects.Models.Futures;
 using Kraken.Net.Objects.Models.Socket;
 using Kraken.Net.Objects.Models.Socket.Futures;
+using Kraken.Net.Objects.Models.Socket.Unified;
 using Kraken.Net.Objects.Sockets;
 
 namespace Kraken.Net.Converters
 {
+    
+    [JsonSerializable(typeof(KrakenSocketRequestV2<KrakenSocketUnifiedRequest>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketRequest))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedTickerUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedOrderBookUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedKlineUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedTradeUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedSymbolUpdate>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedL3OrderBookUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedRfqUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenStreamSystemStatus[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedBalanceSnapshot[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedBalanceUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedOrderUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedUserTradeUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedLedgerUpdate[]>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedPositionsUpdate>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedSingleMarginUpdate>))]
+    [JsonSerializable(typeof(KrakenUnifiedSocketUpdate<KrakenUnifiedMultiMarginUpdate>))]
+    [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenUnifiedOrderId>))]
+    [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenUnifiedCancelResult>))]
+    [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenUnifiedCancelAfterResult>))]
+
     [JsonSerializable(typeof(KrakenResult<KrakenMaintenanceEvents>))]
     [JsonSerializable(typeof(KrakenResult<KrakenWalletAccountPage>))]
     [JsonSerializable(typeof(TradeVolumeRequest[]))]

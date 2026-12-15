@@ -1,7 +1,4 @@
-﻿using CryptoExchange.Net.Authentication;
-using System.Net;
-
-namespace Kraken.Net
+﻿namespace Kraken.Net
 {
     /// <summary>
     /// Kraken credentials
@@ -9,7 +6,7 @@ namespace Kraken.Net
     public class KrakenCredentials : ApiCredentials
     {
         /// <summary>
-        /// Spot credentials
+        /// Spot and Unified API credentials
         /// </summary>
         public HMACCredential? Spot { get; set; }
         /// <summary>
@@ -44,7 +41,7 @@ namespace Kraken.Net
         }
 
         /// <summary>
-        /// Specify the Spot HMAC credentials
+        /// Specify the Spot and Unified API HMAC credentials
         /// </summary>
         /// <param name="key">API key</param>
         /// <param name="secret">API secret</param>

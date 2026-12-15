@@ -1,5 +1,4 @@
 using CryptoExchange.Net.Clients;
-using CryptoExchange.Net.Converters.MessageParsing;
 using CryptoExchange.Net.Converters.MessageParsing.DynamicConverters;
 using CryptoExchange.Net.Objects.Errors;
 using CryptoExchange.Net.Objects.Sockets;
@@ -18,7 +17,6 @@ using Kraken.Net.Objects.Options;
 using Kraken.Net.Objects.Sockets.Queries;
 using Kraken.Net.Objects.Sockets.Subscriptions.Spot;
 using Microsoft.Extensions.Options;
-using System.Collections.Concurrent;
 using System.Net.WebSockets;
 
 namespace Kraken.Net.Clients.SpotApi

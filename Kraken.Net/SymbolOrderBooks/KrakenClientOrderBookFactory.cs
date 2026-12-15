@@ -2,8 +2,6 @@
 using CryptoExchange.Net.OrderBook.V2;
 using CryptoExchange.Net.OrderBook.V2.Interfaces;
 using CryptoExchange.Net.SharedApis;
-using Microsoft.Extensions.Logging;
-using System;
 
 namespace Kraken.Net.SymbolOrderBooks
 {

@@ -1,7 +1,6 @@
 ﻿using CryptoExchange.Net.Objects.Options;
 using CryptoExchange.Net.SharedApis;
 using Microsoft.Extensions.Configuration;
-using System;
 
 namespace Kraken.Net.Objects.Options
 {

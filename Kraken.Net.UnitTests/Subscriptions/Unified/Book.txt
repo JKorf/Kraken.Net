@@ -1,0 +1,27 @@
+> {"method":"subscribe","params":{"channel":"book","asset_class":"spot","symbol":["ETH/USDT"],"depth":10},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"book","asset_class":"spot","symbol":"ETH/USDT"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "book",
+  "asset_class": "spot",
+  "type": "snapshot",
+  "data": [
+    {
+      "symbol": "ETH/USDT",
+      "checksum": 123,
+      "bids": [
+        {
+          "price": 2000,
+          "qty": 3
+        }
+      ],
+      "asks": [
+        {
+          "price": 2001,
+          "qty": 2
+        }
+      ],
+      "timestamp": "2026-03-12T10:15:30.123Z"
+    }
+  ]
+}

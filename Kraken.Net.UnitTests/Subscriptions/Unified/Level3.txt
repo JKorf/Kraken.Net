@@ -1,0 +1,24 @@
+> {"method":"subscribe","params":{"channel":"level3","asset_class":"spot","symbol":["ETH/USDT"],"depth":10,"token":"123"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"level3","asset_class":"spot","symbol":"ETH/USDT"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "level3",
+  "asset_class": "spot",
+  "type": "update",
+  "data": [
+    {
+      "symbol": "ETH/USDT",
+      "checksum": 456,
+      "bids": [
+        {
+          "order_id": "O123",
+          "limit_price": 2000,
+          "order_qty": 2,
+          "event": "add",
+          "timestamp": "2026-03-12T10:15:30.123Z"
+        }
+      ],
+      "asks": []
+    }
+  ]
+}

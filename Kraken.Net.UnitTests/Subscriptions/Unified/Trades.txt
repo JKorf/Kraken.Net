@@ -1,0 +1,19 @@
+> {"method":"subscribe","params":{"channel":"trade","asset_class":"spot","symbol":["ETH/USDT"]},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"trade","asset_class":"spot","symbol":"ETH/USDT"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "trade",
+  "asset_class": "spot",
+  "type": "update",
+  "data": [
+    {
+      "symbol": "ETH/USDT",
+      "side": "buy",
+      "ord_type": "limit",
+      "price": 2000,
+      "qty": 2,
+      "trade_id": 543,
+      "timestamp": "2026-03-12T10:15:30.123Z"
+    }
+  ]
+}

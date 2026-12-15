@@ -336,6 +336,8 @@ namespace Kraken.Net.Clients.SpotApi
             parameters.Add("close[ordertype]", closeOrderType);
             parameters.Add("close[price]", closePrice?.ToString(CultureInfo.InvariantCulture));
             parameters.Add("close[price2]", secondaryClosePrice?.ToString(CultureInfo.InvariantCulture));
+            if (LibraryHelpers.TryGetClientReference(() => _baseClient.ClientOptions.BrokerId, "Kraken", null, out var brokerId))
+                parameters.Add("broker", brokerId);
             if (validateOnly == true)
                 parameters.Add("validate", true);
             parameters.Add("asset_class", assetClass);
