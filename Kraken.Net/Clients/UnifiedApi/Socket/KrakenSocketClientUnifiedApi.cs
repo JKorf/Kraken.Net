@@ -20,7 +20,7 @@ namespace Kraken.Net.Clients.UnifiedApi
     /// <inheritdoc />
     internal partial class KrakenSocketClientUnifiedApi : SocketApiClient<KrakenEnvironment, KrakenAuthenticationProvider, KrakenCredentials>, IKrakenSocketClientUnifiedApi
     {
-        private readonly KrakenSocketClientUnifiedSharedApi _sharedApi;
+        private readonly Lazy<KrakenSocketClientUnifiedSharedApi> _sharedApi;
 
         private readonly ILoggerFactory? _loggerFactory;
         private KrakenRestClient? _tokenClient;
@@ -63,7 +63,7 @@ namespace Kraken.Net.Clients.UnifiedApi
             base(loggerFactory, KrakenExchange.Metadata.Id, options.Environment.UnifiedSocketBaseAddress, options, options.SpotOptions)
         {
             _loggerFactory = loggerFactory;
-            _sharedApi = new KrakenSocketClientUnifiedSharedApi(this);
+            _sharedApi = new(() => new KrakenSocketClientUnifiedSharedApi(this));
 
             Account = new KrakenSocketClientUnifiedApiAccount(_logger, this);
             ExchangeData = new KrakenSocketClientUnifiedApiExchangeData(_logger, this);
@@ -113,7 +113,7 @@ namespace Kraken.Net.Clients.UnifiedApi
         }
 
         /// <inheritdoc />
-        public IKrakenSocketClientUnifiedSharedApi SharedApi => _sharedApi;
+        public IKrakenSocketClientUnifiedSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         protected override KrakenAuthenticationProvider CreateAuthenticationProvider(KrakenCredentials credentials)

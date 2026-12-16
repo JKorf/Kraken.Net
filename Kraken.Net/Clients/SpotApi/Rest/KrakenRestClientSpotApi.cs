@@ -16,7 +16,7 @@ namespace Kraken.Net.Clients.SpotApi
     {
         #region fields
 
-        private readonly KrakenRestClientSpotSharedApi _sharedApi;
+        private readonly Lazy<KrakenRestClientSpotSharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new KrakenRestOptions ClientOptions => (KrakenRestOptions)base.ClientOptions;
@@ -49,7 +49,7 @@ namespace Kraken.Net.Clients.SpotApi
             Trading = new KrakenRestClientSpotApiTrading(this);
             Earn = new KrakenRestClientSpotApiEarn(this);
 
-            _sharedApi = new KrakenRestClientSpotSharedApi(this);
+            _sharedApi = new(() => new KrakenRestClientSpotSharedApi(this));
 
             RequestBodyFormat = RequestBodyFormat.FormData;
         }
@@ -141,9 +141,9 @@ namespace Kraken.Net.Clients.SpotApi
             => ExchangeData.GetServerTimeAsync();
 
         /// <inheritdoc />
-        public IKrakenRestClientSpotApiShared SharedClient => _sharedApi;
+        public IKrakenRestClientSpotApiShared SharedClient => _sharedApi.Value;
 
         /// <inheritdoc />
-        public IKrakenRestClientSpotSharedApi SharedApi => _sharedApi;
+        public IKrakenRestClientSpotSharedApi SharedApi => _sharedApi.Value;
     }
 }

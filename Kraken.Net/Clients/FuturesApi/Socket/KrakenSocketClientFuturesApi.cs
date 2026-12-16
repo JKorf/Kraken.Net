@@ -18,7 +18,7 @@ namespace Kraken.Net.Clients.FuturesApi
         IKrakenSocketClientFuturesApi
     {
         #region fields     
-        private readonly KrakenSocketClientFuturesSharedApi _sharedApi;
+        private readonly Lazy<KrakenSocketClientFuturesSharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new KrakenSocketOptions ClientOptions => (KrakenSocketOptions)base.ClientOptions;
@@ -30,7 +30,7 @@ namespace Kraken.Net.Clients.FuturesApi
         internal KrakenSocketClientFuturesApi(ILoggerFactory? loggerFactory, KrakenSocketOptions options) :
             base(loggerFactory, KrakenExchange.Metadata.Id, options.Environment.FuturesSocketBaseAddress, options, options.FuturesOptions)
         {
-            _sharedApi = new KrakenSocketClientFuturesSharedApi(this);
+            _sharedApi = new(() => new KrakenSocketClientFuturesSharedApi(this));
 
             RateLimiter = KrakenExchange.RateLimiter.FuturesSocket;
 
@@ -43,9 +43,9 @@ namespace Kraken.Net.Clients.FuturesApi
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType messageType) => new KrakenSocketFuturesMessageHandler();
 
         /// <inheritdoc />
-        public IKrakenSocketClientFuturesApiShared SharedClient => _sharedApi;
+        public IKrakenSocketClientFuturesApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public IKrakenSocketClientFuturesSharedApi SharedApi => _sharedApi;
+        public IKrakenSocketClientFuturesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)

@@ -14,7 +14,7 @@ namespace Kraken.Net.Clients.FuturesApi
     internal partial class KrakenRestClientFuturesApi : RestApiClient<KrakenEnvironment, KrakenFuturesAuthenticationProvider, KrakenCredentials>, IKrakenRestClientFuturesApi
     {
         #region fields
-        private readonly KrakenRestClientFuturesSharedApi _sharedApi;
+        private readonly Lazy<KrakenRestClientFuturesSharedApi> _sharedApi;
 
         internal KrakenRestClient _baseClient;
         /// <inheritdoc />
@@ -60,7 +60,7 @@ namespace Kraken.Net.Clients.FuturesApi
             ExchangeData = new KrakenRestClientFuturesApiExchangeData(this);
             Trading = new KrakenRestClientFuturesApiTrading(this);
 
-            _sharedApi = new KrakenRestClientFuturesSharedApi(this);
+            _sharedApi = new(() => new KrakenRestClientFuturesSharedApi(this));
 
             RequestBodyFormat = RequestBodyFormat.FormData;
             ParameterPositions[HttpMethod.Put] = HttpMethodParameterPosition.InUri;
@@ -70,8 +70,8 @@ namespace Kraken.Net.Clients.FuturesApi
 
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(SerializerOptions.WithConverters(KrakenExchange._serializerContext));
 
-        public IKrakenRestClientFuturesApiShared SharedClient => _sharedApi;
-        public IKrakenRestClientFuturesSharedApi SharedApi => _sharedApi;
+        public IKrakenRestClientFuturesApiShared SharedClient => _sharedApi.Value;
+        public IKrakenRestClientFuturesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
