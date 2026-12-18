@@ -178,7 +178,8 @@ namespace Kraken.Net.Clients.SpotApi
             var queryParameters = new Parameters(KrakenExchange._parameterSerializationSettings);
             queryParameters.Add("account_id", accountId);
 
-            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/TradesHistory", KrakenExchange.RateLimiter.SpotRest, 1, true);
+            // Kraken rejects with_cursor in a form-encoded TradesHistory request.
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/TradesHistory", KrakenExchange.RateLimiter.SpotRest, 1, true, requestBodyFormat: RequestBodyFormat.Json);
             var result = await _baseClient.SendAsync<KrakenUserTradesPage>(request, queryParameters, parameters, ct).ConfigureAwait(false);
             if (result.Success)
             {
