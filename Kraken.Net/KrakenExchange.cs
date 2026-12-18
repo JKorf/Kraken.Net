@@ -14,6 +14,21 @@ namespace Kraken.Net
     /// </summary>
     public static class KrakenExchange
     {
+
+        internal static JsonSerializerContext _serializerContext = JsonSerializerContextCache.GetOrCreate<KrakenSourceGenerationContext>();
+        internal static ParameterSerializationSettings _parameterSerializationSettings = new ParameterSerializationSettings
+        {
+            Array = ArrayParametersSerialization.MultipleValues,
+            Decimal = DecimalSerialization.String,
+        };
+
+        internal static ParameterSerializationSettings _unifiedSocketSerializationSettings = new ParameterSerializationSettings
+        {
+            Array = ArrayParametersSerialization.MultipleValues,
+            Decimal = DecimalSerialization.Number,
+            DateTimes = DateTimeSerialization.Rfc3339SecondString
+        };
+
         /// <summary>
         /// Platform metadata
         /// </summary>
@@ -69,16 +84,10 @@ namespace Kraken.Net
             [
                 new AssetAlias("XBT", "BTC"),
                 new AssetAlias("XDG", "DOGE"),
+                new AssetAlias("NANO", "XNO"),
 
                 new AssetAlias("USD", SharedSymbol.UsdOrStable.ToUpperInvariant(), AliasType.OnlyToExchange)
             ]
-        };
-
-        internal static JsonSerializerContext _serializerContext = JsonSerializerContextCache.GetOrCreate<KrakenSourceGenerationContext>();
-        internal static ParameterSerializationSettings _parameterSerializationSettings = new ParameterSerializationSettings
-        {
-            Array = ArrayParametersSerialization.MultipleValues,
-            Decimal = DecimalSerialization.String,
         };
 
         /// <summary>
@@ -115,6 +124,7 @@ namespace Kraken.Net
         internal IRateLimitGate SpotSocket { get; private set; }
         internal IRateLimitGate FuturesApi { get; private set; }
         internal IRateLimitGate FuturesSocket { get; private set; }
+        internal IRateLimitGate UnifiedSocket { get; private set; }
 
         /// <summary>
         /// Event for when a rate limit is triggered
@@ -188,6 +198,16 @@ namespace Kraken.Net
             FuturesSocket = new RateLimitGate("Futures Socket")
                                         .AddGuard(new RateLimitGuard(RateLimitGuard.PerHost, new LimitItemTypeFilter(RateLimitItemType.Connection), 100, TimeSpan.FromSeconds(1), RateLimitWindowType.Sliding));
 
+            // Unified API doesn't list a limit currently, but it is based on the Spot API so use that for now
+            UnifiedSocket = new RateLimitGate("Unified Socket")
+                .AddGuard(new RateLimitGuard(
+                    RateLimitGuard.PerHost,
+                    new LimitItemTypeFilter(RateLimitItemType.Connection),
+                    150,
+                    TimeSpan.FromMinutes(10),
+                    RateLimitWindowType.Sliding));
+
+
             SpotRest.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
             SpotRest.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
             SpotSocket.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
@@ -196,6 +216,8 @@ namespace Kraken.Net
             FuturesApi.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
             FuturesSocket.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
             FuturesSocket.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
+            UnifiedSocket.RateLimitTriggered += (x) => RateLimitTriggered?.Invoke(x);
+            UnifiedSocket.RateLimitUpdated += (x) => RateLimitUpdated?.Invoke(x);
         }
     }
 }

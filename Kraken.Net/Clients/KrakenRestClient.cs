@@ -1,5 +1,4 @@
 ﻿using CryptoExchange.Net.Clients;
-using CryptoExchange.Net.Objects.Options;
 using Kraken.Net.Clients.FuturesApi;
 using Kraken.Net.Clients.SpotApi;
 using Kraken.Net.Interfaces.Clients;

@@ -1,0 +1,33 @@
+> {"method":"subscribe","params":{"channel":"instrument","asset_class":"spot"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"instrument","asset_class":"spot"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "instrument",
+  "asset_class": "spot",
+  "type": "snapshot",
+  "data": {
+    "assets": [
+      {
+        "id": "ETH",
+        "status": "enabled",
+        "precision": 10,
+        "precision_display": 5,
+        "borrowable": true
+      }
+    ],
+    "pairs": [
+      {
+        "symbol": "ETH/USDT",
+        "base": "ETH",
+        "quote": "USDT",
+        "status": "online",
+        "price_precision": 2,
+        "qty_precision": 8,
+        "qty_min": 0.01,
+        "cost_min": 1,
+        "qty_increment": 1e-8,
+        "price_increment": 0.01
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+> {"method":"subscribe","params":{"channel":"ohlc","asset_class":"spot","symbol":["ETH/USDT"],"interval":5},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"ohlc","asset_class":"spot","symbol":"ETH/USDT"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "ohlc",
+  "asset_class": "spot",
+  "type": "update",
+  "data": [
+    {
+      "symbol": "ETH/USDT",
+      "open": 1990,
+      "high": 2010,
+      "low": 1980,
+      "close": 2000,
+      "volume": 10,
+      "vwap": 1997,
+      "interval_begin": "2026-03-12T10:15:00Z",
+      "interval": 5,
+      "trades": 12,
+      "timestamp": "2026-03-12T10:15:30.123Z"
+    }
+  ]
+}

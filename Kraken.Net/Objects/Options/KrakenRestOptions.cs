@@ -34,6 +34,11 @@ namespace Kraken.Net.Objects.Options
         public INonceProvider? NonceProvider { get; set; }
 
         /// <summary>
+        /// Broker id
+        /// </summary>
+        public string? BrokerId { get; set; }
+
+        /// <summary>
         /// Options for the Spot API
         /// </summary>
         public RestApiOptions SpotOptions { get; private set; } = new RestApiOptions();
@@ -47,6 +52,7 @@ namespace Kraken.Net.Objects.Options
         {
             targetOptions = base.Set<KrakenRestOptions>(targetOptions);
             targetOptions.StaticTwoFactorAuthenticationPassword = StaticTwoFactorAuthenticationPassword;
+            targetOptions.BrokerId = BrokerId;
             targetOptions.NonceProvider = NonceProvider;
             targetOptions.SpotOptions = SpotOptions.Set(targetOptions.SpotOptions);
             targetOptions.FuturesOptions = FuturesOptions.Set(targetOptions.FuturesOptions);

@@ -1,0 +1,30 @@
+POST
+/0/private/GetOpenStrategies
+true
+BodyParams: {"strategy_type":"twap"}
+{
+  "error": [],
+  "result": {
+    "open": {
+      "AS12345-ABCDE-123456": {
+        "strategy_id": "AS12345-ABCDE-123456",
+        "status": "pending",
+        "details": {
+          "strategy_type": "twap",
+          "asset_class": "forex",
+          "symbol": "BTC/USD",
+          "side": "buy",
+          "ordertype": "limit",
+          "volume": "1.5",
+          "price": "67000",
+          "starttm": "1893456000",
+          "expiretm": "1893459600",
+          "filled_volume": "0",
+          "avg_price": "",
+          "total_cost": "0",
+          "total_fee": "0"
+        }
+      }
+    }
+  }
+}

@@ -1,9 +1,5 @@
-using CryptoExchange.Net.Objects.Sockets;
 using CryptoExchange.Net.SharedApis;
-using Kraken.Net.Clients.SpotApi;
-using Kraken.Net.Enums;
 using Kraken.Net.Interfaces.Clients.FuturesApi;
-using Kraken.Net.Objects.Models.Socket.Futures;
 
 namespace Kraken.Net.Clients.FuturesApi
 {
@@ -36,7 +32,8 @@ namespace Kraken.Net.Clients.FuturesApi
                 SubscribeBalanceOptions,
                 SubscribeFuturesOrderOptions,
                 SubscribeUserTradeOptions,
-                SubscribePositionOptions
+                SubscribePositionOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

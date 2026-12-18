@@ -1,10 +1,5 @@
-using CryptoExchange.Net.Objects.Errors;
 using CryptoExchange.Net.SharedApis;
-using Kraken.Net.Enums;
 using Kraken.Net.Interfaces.Clients.SpotApi;
-using Kraken.Net.Objects.Models;
-using System.Linq;
-using System.Timers;
 
 namespace Kraken.Net.Clients.SpotApi
 {

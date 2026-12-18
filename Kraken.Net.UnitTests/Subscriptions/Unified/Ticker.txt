@@ -1,0 +1,25 @@
+> {"method":"subscribe","params":{"channel":"ticker","asset_class":"spot","symbol":["ETH/USDT"]},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"ticker","asset_class":"spot","symbol":"ETH/USDT"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "ticker",
+  "asset_class": "spot",
+  "type": "snapshot",
+  "data": [
+    {
+      "symbol": "ETH/USDT",
+      "bid": 2000,
+      "bid_qty": 5,
+      "ask": 2001,
+      "ask_qty": 6,
+      "last": 2000,
+      "volume": 200,
+      "vwap": 1980,
+      "low": 1900,
+      "high": 2100,
+      "change": 20,
+      "change_pct": 1.01,
+      "timestamp": "2026-03-12T10:15:30.123Z"
+    }
+  ]
+}

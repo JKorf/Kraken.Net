@@ -29,7 +29,8 @@ namespace Kraken.Net.Interfaces.Clients.SpotApi
         ISubscribeBalancesSocket,
         ISubscribeSpotOrdersSocket,
         IPlaceSpotOrderSocket,
-        ICancelSpotOrderSocket
+        ICancelSpotOrderSocket,
+        ISubscribeIncrementalOrderBookSocket
     {
     }
 }

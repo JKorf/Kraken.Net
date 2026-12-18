@@ -1,5 +1,4 @@
 ﻿using CryptoExchange.Net.Clients;
-using CryptoExchange.Net.Converters.MessageParsing;
 using CryptoExchange.Net.Converters.MessageParsing.DynamicConverters;
 using CryptoExchange.Net.Objects.Errors;
 using CryptoExchange.Net.RateLimiting.Interfaces;
@@ -9,7 +8,6 @@ using Kraken.Net.Interfaces.Clients.SpotApi;
 using Kraken.Net.Objects;
 using Kraken.Net.Objects.Internal;
 using Kraken.Net.Objects.Options;
-using System.Net.Http.Headers;
 
 namespace Kraken.Net.Clients.SpotApi
 {
@@ -18,7 +16,7 @@ namespace Kraken.Net.Clients.SpotApi
     {
         #region fields
 
-        private readonly KrakenRestClientSpotSharedApi _sharedApi;
+        private readonly Lazy<KrakenRestClientSpotSharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new KrakenRestOptions ClientOptions => (KrakenRestOptions)base.ClientOptions;
@@ -51,7 +49,7 @@ namespace Kraken.Net.Clients.SpotApi
             Trading = new KrakenRestClientSpotApiTrading(this);
             Earn = new KrakenRestClientSpotApiEarn(this);
 
-            _sharedApi = new KrakenRestClientSpotSharedApi(this);
+            _sharedApi = new(() => new KrakenRestClientSpotSharedApi(this));
 
             RequestBodyFormat = RequestBodyFormat.FormData;
         }
@@ -143,9 +141,9 @@ namespace Kraken.Net.Clients.SpotApi
             => ExchangeData.GetServerTimeAsync();
 
         /// <inheritdoc />
-        public IKrakenRestClientSpotApiShared SharedClient => _sharedApi;
+        public IKrakenRestClientSpotApiShared SharedClient => _sharedApi.Value;
 
         /// <inheritdoc />
-        public IKrakenRestClientSpotSharedApi SharedApi => _sharedApi;
+        public IKrakenRestClientSpotSharedApi SharedApi => _sharedApi.Value;
     }
 }

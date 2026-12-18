@@ -148,16 +148,14 @@ namespace Kraken.Net.Clients.SpotApi
 
         /// <inheritdoc />
         public async Task<HttpResult<KrakenUserTradesPage>> GetUserTradesAsync(
-            DateTime? startTime = null,
-            DateTime? endTime = null, 
-            int? resultOffset = null, 
-            bool? consolidateTaker = null, 
-            string? accountId = null, 
-            string? type = null,
-            bool? withoutCount = null,
-            bool? ledgers = null,
-            string? aclass = null,
             string? symbol = null,
+            bool? consolidateTaker = null, 
+            string? accountId = null,
+            TradeTypeFilter? type = null,
+            AssetClassFilter? aclass = null,
+            RebaseMultiplier? rebaseMultiplier = null,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
             int? limit = null,
             bool? withCursor = null,
             string? cursor = null,
@@ -166,16 +164,13 @@ namespace Kraken.Net.Clients.SpotApi
         {
             var parameters = new Parameters(KrakenExchange._parameterSerializationSettings);
             parameters.Add("trades", true);
+            parameters.Add("consolidate_taker", consolidateTaker);
+            parameters.Add("type", type);
+            parameters.Add("aclass", aclass);
+            parameters.Add("rebase_multiplier", rebaseMultiplier);
+            parameters.Add("pair", symbol);
             parameters.Add("start", DateTimeConverter.ConvertToSeconds(startTime));
             parameters.Add("end", DateTimeConverter.ConvertToSeconds(endTime));
-            parameters.Add("ofs", resultOffset);
-            parameters.Add("consolidate_taker", consolidateTaker);
-
-            parameters.Add("type", type);
-            parameters.Add("without_count", withoutCount);
-            parameters.Add("ledgers", ledgers);
-            parameters.Add("aclass", aclass);
-            parameters.Add("pair", symbol);
             parameters.Add("limit", limit);
             parameters.Add("with_cursor", withCursor);
             parameters.Add("cursor", cursor);
@@ -336,6 +331,8 @@ namespace Kraken.Net.Clients.SpotApi
             parameters.Add("close[ordertype]", closeOrderType);
             parameters.Add("close[price]", closePrice?.ToString(CultureInfo.InvariantCulture));
             parameters.Add("close[price2]", secondaryClosePrice?.ToString(CultureInfo.InvariantCulture));
+            if (LibraryHelpers.TryGetClientReference(() => _baseClient.ClientOptions.BrokerId, "Kraken", null, out var brokerId))
+                parameters.Add("broker", brokerId);
             if (validateOnly == true)
                 parameters.Add("validate", true);
             parameters.Add("asset_class", assetClass);
@@ -457,6 +454,117 @@ namespace Kraken.Net.Clients.SpotApi
             parameters.Add("otp", twoFactorPassword ?? _baseClient.ClientOptions.StaticTwoFactorAuthenticationPassword);
             var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/CancelOrderBatch", KrakenExchange.RateLimiter.SpotRest, 0, true, requestBodyFormat: RequestBodyFormat.Json);
             return await _baseClient.SendAsync<KrakenBatchCancelResult>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Add Strategy
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KrakenStrategyId>> AddStrategyAsync(
+            string symbol,
+            OrderSide side,
+            OrderType type,
+            decimal quantity,
+            DateTime expireTime,
+            decimal? price = null,
+            DateTime? startTime = null,
+            bool? validateOnly = null,
+            string? twoFactorPassword = null,
+            CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KrakenExchange._parameterSerializationSettings);
+            parameters.Add("strategy_type", StrategyType.Twap);
+            parameters.Add("asset_class", AssetClass.Forex);
+            parameters.Add("symbol", symbol);
+            parameters.Add("side", side);
+            parameters.Add("ordertype", type);
+            parameters.Add("volume", quantity.ToString(CultureInfo.InvariantCulture));
+            parameters.Add("expiretm", DateTimeConverter.ConvertToSeconds(expireTime)?.ToString(CultureInfo.InvariantCulture));
+            parameters.Add("price", price?.ToString(CultureInfo.InvariantCulture));
+            parameters.Add("starttm", DateTimeConverter.ConvertToSeconds(startTime)?.ToString(CultureInfo.InvariantCulture));
+            parameters.Add("validate", validateOnly);
+            parameters.Add("otp", twoFactorPassword ?? _baseClient.ClientOptions.StaticTwoFactorAuthenticationPassword);
+
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/AddStrategy", KrakenExchange.RateLimiter.SpotRest, 1, true, requestBodyFormat: RequestBodyFormat.Json);
+            return await _baseClient.SendAsync<KrakenStrategyId>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Cancel Strategy
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KrakenStrategyId>> CancelStrategyAsync(string strategyId, string? twoFactorPassword = null, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KrakenExchange._parameterSerializationSettings);
+            parameters.Add("strategy_id", strategyId);
+            parameters.Add("otp", twoFactorPassword ?? _baseClient.ClientOptions.StaticTwoFactorAuthenticationPassword);
+
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/CancelStrategy", KrakenExchange.RateLimiter.SpotRest, 1, true, requestBodyFormat: RequestBodyFormat.Json);
+            return await _baseClient.SendAsync<KrakenStrategyId>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Get Open Strategies
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KrakenOpenStrategies>> GetOpenStrategiesAsync(StrategyType? strategyType = null, string? twoFactorPassword = null, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KrakenExchange._parameterSerializationSettings);
+            parameters.Add("strategy_type", strategyType);
+            parameters.Add("otp", twoFactorPassword ?? _baseClient.ClientOptions.StaticTwoFactorAuthenticationPassword);
+
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/GetOpenStrategies", KrakenExchange.RateLimiter.SpotRest, 1, true, requestBodyFormat: RequestBodyFormat.Json);
+            return await _baseClient.SendAsync<KrakenOpenStrategies>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Query Strategies
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KrakenStrategies>> GetStrategiesAsync(IEnumerable<string> strategyIds, string? twoFactorPassword = null, CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KrakenExchange._parameterSerializationSettings);
+            parameters.Add("strategy_ids", string.Join(",", strategyIds));
+            parameters.Add("otp", twoFactorPassword ?? _baseClient.ClientOptions.StaticTwoFactorAuthenticationPassword);
+
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/QueryStrategies", KrakenExchange.RateLimiter.SpotRest, 1, true, requestBodyFormat: RequestBodyFormat.Json);
+            return await _baseClient.SendAsync<KrakenStrategies>(request, parameters, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Get Closed Strategies
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KrakenClosedStrategiesPage>> GetClosedStrategiesAsync(
+            AssetClass? assetClass = null,
+            StrategyType? strategyType = null,
+            StrategyStatus? status = null,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
+            SearchTime? searchTime = null,
+            int? limit = null,
+            string? cursor = null,
+            string? twoFactorPassword = null,
+            CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KrakenExchange._parameterSerializationSettings);
+            parameters.Add("asset_class", assetClass);
+            parameters.Add("strategy_type", strategyType);
+            parameters.Add("status", status);
+            parameters.Add("start", DateTimeConverter.ConvertToSeconds(startTime));
+            parameters.Add("end", DateTimeConverter.ConvertToSeconds(endTime));
+            parameters.Add("query_time_mode", searchTime);
+            parameters.Add("limit", limit);
+            parameters.Add("cursor", cursor);
+            parameters.Add("otp", twoFactorPassword ?? _baseClient.ClientOptions.StaticTwoFactorAuthenticationPassword);
+
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "0/private/GetClosedStrategies", KrakenExchange.RateLimiter.SpotRest, 1, true, requestBodyFormat: RequestBodyFormat.Json);
+            return await _baseClient.SendAsync<KrakenClosedStrategiesPage>(request, parameters, ct).ConfigureAwait(false);
         }
 
         #endregion

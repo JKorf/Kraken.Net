@@ -1,10 +1,11 @@
 ﻿using CryptoExchange.Net.Clients;
-using CryptoExchange.Net.Objects.Options;
 using Kraken.Net.Clients.FuturesApi;
 using Kraken.Net.Clients.SpotApi;
+using Kraken.Net.Clients.UnifiedApi;
 using Kraken.Net.Interfaces.Clients;
 using Kraken.Net.Interfaces.Clients.FuturesApi;
 using Kraken.Net.Interfaces.Clients.SpotApi;
+using Kraken.Net.Interfaces.Clients.UnifiedApi;
 using Kraken.Net.Objects.Options;
 using Microsoft.Extensions.Options;
 
@@ -19,6 +20,8 @@ namespace Kraken.Net.Clients
         public IKrakenSocketClientSpotApi SpotApi { get; }
         /// <inheritdoc />
         public IKrakenSocketClientFuturesApi FuturesApi { get; }
+        /// <inheritdoc />
+        public IKrakenSocketClientUnifiedApi UnifiedApi { get; }
 
         #endregion
 
@@ -43,6 +46,7 @@ namespace Kraken.Net.Clients
 
             SpotApi = AddApiClient(new KrakenSocketClientSpotApi(loggerFactory, options.Value));
             FuturesApi = AddApiClient(new KrakenSocketClientFuturesApi(loggerFactory, options.Value));
+            UnifiedApi = AddApiClient(new KrakenSocketClientUnifiedApi(loggerFactory, options.Value));
         }
         #endregion
 
@@ -61,7 +65,11 @@ namespace Kraken.Net.Clients
         public override void SetApiCredentials(KrakenCredentials credentials)
         {
             if (credentials.Spot != null)
+            {
                 SpotApi.SetApiCredentials(credentials);
+                UnifiedApi.SetApiCredentials(credentials);
+            }
+
             if (credentials.Futures != null)
                 FuturesApi.SetApiCredentials(credentials);
         }

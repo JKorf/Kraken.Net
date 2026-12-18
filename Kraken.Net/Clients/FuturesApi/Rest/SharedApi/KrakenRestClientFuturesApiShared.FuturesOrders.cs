@@ -1,7 +1,6 @@
 ﻿using CryptoExchange.Net.SharedApis;
 using Kraken.Net.Enums;
 using Kraken.Net.Objects.Models.Futures;
-using static CryptoExchange.Net.SharedApis.SharedCapabilities;
 
 namespace Kraken.Net.Clients.FuturesApi
 {

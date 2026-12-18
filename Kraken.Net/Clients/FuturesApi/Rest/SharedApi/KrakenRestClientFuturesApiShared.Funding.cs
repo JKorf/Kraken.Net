@@ -35,7 +35,7 @@ namespace Kraken.Net.Clients.FuturesApi
             // Return
             return HttpResult.Ok(result, ExchangeHelpers.ApplyFilter(result.Data, x => x.Timestamp, request.StartTime, request.EndTime, request.Direction ?? DataDirection.Ascending)
                 .Select(x =>
-                    new SharedFundingRate(x.FundingRate, x.Timestamp))
+                    new SharedFundingRate(x.RelativeFundingRate, x.Timestamp))
                 .ToArray());
         }
 

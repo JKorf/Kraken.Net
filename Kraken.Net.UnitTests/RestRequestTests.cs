@@ -86,6 +86,15 @@ namespace Kraken.Net.UnitTests
             await tester.ValidateAsync(client => client.SpotApi.Trading.CancelAllOrdersAsync("ETHUSDT"), "CancelAllOrders");
             await tester.ValidateAsync(client => client.SpotApi.Trading.CancelAllOrdersAfterAsync(TimeSpan.FromSeconds(5)), "CancelAllOrdersAfter");
             await tester.ValidateAsync(client => client.SpotApi.Trading.CancelMultipleOrdersAsync(["123", "456"]), "CancelMultipleOrders");
+
+            var startTime = new DateTime(2030, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var endTime = startTime.AddHours(1);
+            await tester.ValidateAsync(client => client.SpotApi.Trading.AddStrategyAsync("BTC/USD", Enums.OrderSide.Buy, Enums.OrderType.Limit, 1.5m, endTime, price: 67000, startTime: startTime), "AddStrategy");
+            await tester.ValidateAsync(client => client.SpotApi.Trading.AddStrategyAsync("ETH/USD", Enums.OrderSide.Sell, Enums.OrderType.Market, 2, endTime, validateOnly: true), "ValidateStrategy");
+            await tester.ValidateAsync(client => client.SpotApi.Trading.CancelStrategyAsync("AS12345-ABCDE-123456"), "CancelStrategy");
+            await tester.ValidateAsync(client => client.SpotApi.Trading.GetOpenStrategiesAsync(Enums.StrategyType.Twap), "GetOpenStrategies");
+            await tester.ValidateAsync(client => client.SpotApi.Trading.GetStrategiesAsync(["AS12345-ABCDE-123456", "AS98765-FGHIJ-654321"]), "GetStrategies");
+            await tester.ValidateAsync(client => client.SpotApi.Trading.GetClosedStrategiesAsync(Enums.AssetClass.Forex, Enums.StrategyType.Twap, Enums.StrategyStatus.Canceled, startTime, endTime, Enums.SearchTime.Close, 10, "page2"), "GetClosedStrategies");
         }
 
         [Test]
@@ -120,7 +129,6 @@ namespace Kraken.Net.UnitTests
             await tester.ValidateAsync(client => client.FuturesApi.Account.GetPnlCurrencyAsync(), "GetPnlCurrency", "result");
             await tester.ValidateAsync(client => client.FuturesApi.Account.SetPnlCurrencyAsync("ETHUSDT", "ETH"), "SetPnlCurrency");
             await tester.ValidateAsync(client => client.FuturesApi.Account.TransferAsync("ETH", 1, "1", "2"), "Transfer");
-            await tester.ValidateAsync(client => client.FuturesApi.Account.WithdrawToSpotWalletAsync("ETH", 1, "flex"), "WithdrawToSpotWallet", "uid");
             await tester.ValidateAsync(client => client.FuturesApi.Account.GetAccountLogAsync(), "GetAccountLog");
             await tester.ValidateAsync(client => client.FuturesApi.Account.GetPositionEventsAsync(), "GetPositionEvents");
         }

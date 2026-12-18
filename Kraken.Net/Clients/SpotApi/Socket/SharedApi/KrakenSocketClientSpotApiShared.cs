@@ -1,7 +1,5 @@
 ﻿using Kraken.Net.Interfaces.Clients.SpotApi;
 using CryptoExchange.Net.SharedApis;
-using CryptoExchange.Net.Objects.Sockets;
-using Kraken.Net.Enums;
 
 namespace Kraken.Net.Clients.SpotApi
 {
@@ -35,7 +33,8 @@ namespace Kraken.Net.Clients.SpotApi
                 SubscribeKlineOptions,
                 SubscribeSpotOrderOptions,
                 PlaceSpotOrderOptions,
-                CancelSpotOrderOptions
+                CancelSpotOrderOptions,
+                SubscribeIncrementalOrderBookOptions
             );
         }
 

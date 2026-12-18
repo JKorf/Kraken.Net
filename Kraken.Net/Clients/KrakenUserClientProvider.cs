@@ -2,7 +2,6 @@
 using Kraken.Net.Interfaces.Clients;
 using Kraken.Net.Objects.Options;
 using Microsoft.Extensions.Options;
-using System.Collections.Concurrent;
 
 namespace Kraken.Net.Clients
 {

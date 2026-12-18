@@ -1,5 +1,4 @@
 using CryptoExchange.Net.Clients;
-using CryptoExchange.Net.Converters.MessageParsing;
 using CryptoExchange.Net.Converters.MessageParsing.DynamicConverters;
 using CryptoExchange.Net.Objects.Errors;
 using CryptoExchange.Net.Objects.Sockets;
@@ -18,7 +17,6 @@ using Kraken.Net.Objects.Options;
 using Kraken.Net.Objects.Sockets.Queries;
 using Kraken.Net.Objects.Sockets.Subscriptions.Spot;
 using Microsoft.Extensions.Options;
-using System.Collections.Concurrent;
 using System.Net.WebSockets;
 
 namespace Kraken.Net.Clients.SpotApi
@@ -26,7 +24,7 @@ namespace Kraken.Net.Clients.SpotApi
     /// <inheritdoc />
     internal partial class KrakenSocketClientSpotApi : SocketApiClient<KrakenEnvironment, KrakenAuthenticationProvider, KrakenCredentials>, IKrakenSocketClientSpotApi
     {
-        private readonly KrakenSocketClientSpotSharedApi _sharedApi;
+        private readonly Lazy<KrakenSocketClientSpotSharedApi> _sharedApi;
 
         private readonly ILoggerFactory? _loggerFactory;
         private KrakenRestClient? _tokenClient;
@@ -66,7 +64,7 @@ namespace Kraken.Net.Clients.SpotApi
             base(loggerFactory, KrakenExchange.Metadata.Id, options.Environment.SpotSocketPublicAddress, options, options.SpotOptions)
         {
             _loggerFactory = loggerFactory;
-            _sharedApi = new KrakenSocketClientSpotSharedApi(this);
+            _sharedApi = new(() => new KrakenSocketClientSpotSharedApi(this));
 
             _privateBaseAddress = options.Environment.SpotSocketPrivateAddress;
 
@@ -116,10 +114,10 @@ namespace Kraken.Net.Clients.SpotApi
         }
 
         /// <inheritdoc />
-        public IKrakenSocketClientSpotApiShared SharedClient => _sharedApi;
+        public IKrakenSocketClientSpotApiShared SharedClient => _sharedApi.Value;
 
         /// <inheritdoc />
-        public IKrakenSocketClientSpotSharedApi SharedApi => _sharedApi;
+        public IKrakenSocketClientSpotSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         protected override KrakenAuthenticationProvider CreateAuthenticationProvider(KrakenCredentials credentials)

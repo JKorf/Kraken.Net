@@ -1,0 +1,13 @@
+=
+{
+  "channel": "status",
+  "type": "update",
+  "data": [
+    {
+      "connection_id": 1234,
+      "system": "online",
+      "version": "2.0",
+      "api_version": "v2"
+    }
+  ]
+}

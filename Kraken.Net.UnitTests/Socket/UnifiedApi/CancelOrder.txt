@@ -1,0 +1,12 @@
+> {"method":"cancel_order","params":{"asset_class":"spot","order_id":["OLUMT4-UTEGU-ZYM7E9"],"token":"123"},"req_id":"|1|"}
+=
+{
+    "method": "cancel_order",
+    "req_id": |1|,
+    "result": {
+        "order_id": "OLUMT4-UTEGU-ZYM7E9"
+    },
+    "success": true,
+    "time_in": "2026-03-12T10:15:30.001Z",
+    "time_out": "2026-03-12T10:15:30.002Z"
+}

@@ -44,9 +44,9 @@ namespace Kraken.Net.Enums
         [Map("derivatives")]
         Derivatives,
         /// <summary>
-        /// ["<c>futures_contract </c>"] Futures contract 
+        /// ["<c>futures_contract</c>"] Futures contract 
         /// </summary>
-        [Map("futures_contract ")]
+        [Map("futures_contract")]
         FuturesContract
     }
 }

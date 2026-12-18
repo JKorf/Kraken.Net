@@ -31,11 +31,6 @@ namespace Kraken.Net.Objects.Models.Futures
         [JsonPropertyName("contractValueTradePrecision")]
         public decimal? ContractValueTradePrecision { get; set; }
         /// <summary>
-        /// ["<c>feeScheduleUid</c>"] Unique identifier of fee schedule associated with the symbol
-        /// </summary>
-        [JsonPropertyName("feeScheduleUid")]
-        public string? FeeScheduleUid { get; set; }
-        /// <summary>
         /// ["<c>fundingRateCoefficient</c>"] Funding rate coefficient
         /// </summary>
         [JsonPropertyName("fundingRateCoefficient")]

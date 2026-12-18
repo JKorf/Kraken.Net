@@ -133,13 +133,11 @@ namespace Kraken.Net.Interfaces.Clients.SpotApi
         /// </summary>
         /// <param name="startTime">["<c>start</c>"] Return data after this time</param>
         /// <param name="endTime">["<c>end</c>"] Return data before this time</param>
-        /// <param name="resultOffset">["<c>ofs</c>"] Offset the results by</param>
+        /// <param name="rebaseMultiplier">["<c>ofs</c>"] Optional parameter for viewing xStocks data</param>
         /// <param name="consolidateTaker">["<c>consolidate_taker</c>"] Whether or not to consolidate trades by individual taker trades</param>
         /// <param name="accountId">["<c>account_id</c>"] Filter by account id</param>
-        /// <param name="type">["<c>type</c>"] Filter by trade type. Options: all, any position, closed position, closing position, no position</param>
-        /// <param name="withoutCount">["<c>without_count</c>"] If true, does not retrieve count of trades. Request can be noticeably faster for users with many trades as this avoids an extra database query.</param>
-        /// <param name="ledgers">["<c>ledgers</c>"] Whether or not to include related ledger ids for given trade.</param>
-        /// <param name="aclass">["<c>aclass</c>"] Filter by asset class. Options: forex, equity_pair, futures_contract, synthetic_pair, external_pair </param>
+        /// <param name="type">["<c>type</c>"] Filter by trade type</param>
+        /// <param name="aclass">["<c>aclass</c>"] Filter by asset class</param>
         /// <param name="symbol">["<c>pair</c>"] Filter by symbol</param>
         /// <param name="limit">["<c>limit</c>"] Max number of results, max 100</param>
         /// <param name="withCursor">["<c>with_cursor</c>"] Whether to use cursor based pagination</param>
@@ -147,20 +145,20 @@ namespace Kraken.Net.Interfaces.Clients.SpotApi
         /// <param name="twoFactorPassword">["<c>otp</c>"] Password or authentication app code if enabled</param>
         /// <param name="ct">Cancellation token</param>
         /// <returns>Trade history page</returns>
-        Task<HttpResult<KrakenUserTradesPage>> GetUserTradesAsync(DateTime? startTime = null,
-            DateTime? endTime = null,
-            int? resultOffset = null,
+        Task<HttpResult<KrakenUserTradesPage>> GetUserTradesAsync(
+            string? symbol = null,
             bool? consolidateTaker = null,
             string? accountId = null,
-            string? type = null,
-            bool? withoutCount = null,
-            bool? ledgers = null,
-            string? aclass = null,
-            string? symbol = null,
+            TradeTypeFilter? type = null,
+            AssetClassFilter? aclass = null,
+            RebaseMultiplier? rebaseMultiplier = null,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
             int? limit = null,
             bool? withCursor = null,
             string? cursor = null,
-            string? twoFactorPassword = null, CancellationToken ct = default);
+            string? twoFactorPassword = null,
+            CancellationToken ct = default);
 
         /// <summary>
         /// Get info on specific trades
@@ -407,5 +405,109 @@ namespace Kraken.Net.Interfaces.Clients.SpotApi
         /// <param name="ct">Cancellation token</param>
         /// <returns></returns>
         Task<HttpResult<KrakenBatchCancelResult>> CancelMultipleOrdersAsync(IEnumerable<string>? orderIds = null, IEnumerable<string>? clientOrderIds = null, string? twoFactorPassword = null, CancellationToken ct = default);
+
+        /// <summary>
+        /// Add a time-weighted average price (TWAP) strategy
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://docs.kraken.com/api-reference/algo-trading/add-strategy" /><br />
+        /// Endpoint:<br />
+        /// POST /0/private/AddStrategy
+        /// </para>
+        /// </summary>
+        /// <param name="symbol">["<c>symbol</c>"] Spot symbol, for example BTC/USD</param>
+        /// <param name="side">["<c>side</c>"] Order side</param>
+        /// <param name="type">["<c>ordertype</c>"] Market or limit child orders</param>
+        /// <param name="quantity">["<c>volume</c>"] Total base asset quantity</param>
+        /// <param name="expireTime">["<c>expiretm</c>"] UTC end time, at least 60 seconds after the start and within 30 days</param>
+        /// <param name="price">["<c>price</c>"] Required for limit orders and omitted for market orders</param>
+        /// <param name="startTime">["<c>starttm</c>"] UTC start time, defaults to now</param>
+        /// <param name="validateOnly">["<c>validate</c>"] Validate without creating the strategy</param>
+        /// <param name="twoFactorPassword">["<c>otp</c>"] Password or authentication app code if enabled</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KrakenStrategyId>> AddStrategyAsync(
+            string symbol,
+            OrderSide side,
+            OrderType type,
+            decimal quantity,
+            DateTime expireTime,
+            decimal? price = null,
+            DateTime? startTime = null,
+            bool? validateOnly = null,
+            string? twoFactorPassword = null,
+            CancellationToken ct = default);
+
+        /// <summary>
+        /// Cancel a pending or open strategy
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://docs.kraken.com/api-reference/algo-trading/cancel-strategy" /><br />
+        /// Endpoint:<br />
+        /// POST /0/private/CancelStrategy
+        /// </para>
+        /// </summary>
+        /// <param name="strategyId">["<c>strategy_id</c>"] Strategy id</param>
+        /// <param name="twoFactorPassword">["<c>otp</c>"] Password or authentication app code if enabled</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KrakenStrategyId>> CancelStrategyAsync(string strategyId, string? twoFactorPassword = null, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get pending and open strategies
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://docs.kraken.com/api-reference/algo-trading/get-open-strategies" /><br />
+        /// Endpoint:<br />
+        /// POST /0/private/GetOpenStrategies
+        /// </para>
+        /// </summary>
+        /// <param name="strategyType">["<c>strategy_type</c>"] Filter by strategy type</param>
+        /// <param name="twoFactorPassword">["<c>otp</c>"] Password or authentication app code if enabled</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KrakenOpenStrategies>> GetOpenStrategiesAsync(StrategyType? strategyType = null, string? twoFactorPassword = null, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get strategies by id
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://docs.kraken.com/api-reference/algo-trading/query-strategies" /><br />
+        /// Endpoint:<br />
+        /// POST /0/private/QueryStrategies
+        /// </para>
+        /// </summary>
+        /// <param name="strategyIds">["<c>strategy_ids</c>"] Up to 20 strategy ids</param>
+        /// <param name="twoFactorPassword">["<c>otp</c>"] Password or authentication app code if enabled</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KrakenStrategies>> GetStrategiesAsync(IEnumerable<string> strategyIds, string? twoFactorPassword = null, CancellationToken ct = default);
+
+        /// <summary>
+        /// Get closed, expired and canceled strategies
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://docs.kraken.com/api-reference/algo-trading/get-closed-strategies" /><br />
+        /// Endpoint:<br />
+        /// POST /0/private/GetClosedStrategies
+        /// </para>
+        /// </summary>
+        /// <param name="assetClass">["<c>asset_class</c>"] Filter by asset class</param>
+        /// <param name="strategyType">["<c>strategy_type</c>"] Filter by strategy type</param>
+        /// <param name="status">["<c>status</c>"] Filter by closed, expired or canceled status</param>
+        /// <param name="startTime">["<c>start</c>"] Inclusive lower time bound</param>
+        /// <param name="endTime">["<c>end</c>"] Inclusive upper time bound</param>
+        /// <param name="searchTime">["<c>query_time_mode</c>"] Apply bounds to opening time, closing time or both</param>
+        /// <param name="limit">["<c>limit</c>"] Page size, 1 to 100</param>
+        /// <param name="cursor">["<c>cursor</c>"] Next page cursor, repeat the original filters</param>
+        /// <param name="twoFactorPassword">["<c>otp</c>"] Password or authentication app code if enabled</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KrakenClosedStrategiesPage>> GetClosedStrategiesAsync(
+            AssetClass? assetClass = null,
+            StrategyType? strategyType = null,
+            StrategyStatus? status = null,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
+            SearchTime? searchTime = null,
+            int? limit = null,
+            string? cursor = null,
+            string? twoFactorPassword = null,
+            CancellationToken ct = default);
     }
 }

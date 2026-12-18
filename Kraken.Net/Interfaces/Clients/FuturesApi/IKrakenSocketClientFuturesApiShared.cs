@@ -28,7 +28,8 @@ namespace Kraken.Net.Interfaces.Clients.FuturesApi
         ISubscribeBalancesSocket,
         ISubscribeFuturesOrdersSocket,
         ISubscribeUserTradesSocket,
-        ISubscribePositionsSocket
+        ISubscribePositionsSocket,
+        ISubscribeIncrementalOrderBookSocket
     {
     }
 }

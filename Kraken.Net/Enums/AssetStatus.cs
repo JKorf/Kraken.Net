@@ -36,7 +36,12 @@ namespace Kraken.Net.Enums
         /// <summary>
         /// ["<c>work_in_progress</c>"] Work in process
         /// </summary>
-        [Map("work_in_progress")]
-        WorkInProcess
+        [Map("work_in_progress", "workinprogress")]
+        WorkInProcess,
+        /// <summary>
+        /// ["<c>delisted</c>"] Delisted
+        /// </summary>
+        [Map("delisted")]
+        Delisted
     }
 }

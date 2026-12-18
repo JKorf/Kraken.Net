@@ -1,0 +1,20 @@
+> {"method":"subscribe","params":{"channel":"balances","token":"123"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"balances"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "balances",
+  "type": "snapshot",
+  "data": [
+    {
+      "asset": "USD",
+      "balance": 500,
+      "wallets": [
+        {
+          "id": "main",
+          "type": "spot",
+          "balance": 500
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,11 @@ namespace Kraken.Net.Objects.Options
         public INonceProvider? NonceProvider { get; set; }
 
         /// <summary>
+        /// Broker id
+        /// </summary>
+        public string? BrokerId { get; set; }
+
+        /// <summary>
         /// Options for the Spot API
         /// </summary>
         public SocketApiOptions SpotOptions { get; private set; } = new SocketApiOptions()
@@ -45,6 +50,7 @@ namespace Kraken.Net.Objects.Options
         {
             targetOptions = base.Set<KrakenSocketOptions>(targetOptions);
             targetOptions.NonceProvider = NonceProvider;
+            targetOptions.BrokerId = BrokerId;
             targetOptions.SpotOptions = SpotOptions.Set(targetOptions.SpotOptions);
             targetOptions.FuturesOptions = FuturesOptions.Set(targetOptions.FuturesOptions);
             return targetOptions;

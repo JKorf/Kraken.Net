@@ -1,0 +1,39 @@
+> {"method":"subscribe","params":{"channel":"margin","asset_class":"derivatives","token":"123"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"margin","asset_class":"derivatives"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "margin",
+  "asset_class": "derivatives",
+  "type": "multi_collateral",
+  "data": {
+    "time": "2026-03-12T10:15:30.123Z",
+    "balance_value": 500,
+    "portfolio_value": 510,
+    "collateral_value": 500,
+    "initial_margin": 50,
+    "initial_margin_without_orders": 40,
+    "maintenance_margin": 25,
+    "pnl": 10,
+    "unrealized_funding": 0,
+    "total_unrealized": 10,
+    "total_unrealized_as_margin": 10,
+    "margin_equity": 510,
+    "available_margin": 460,
+    "cross": {
+      "balance_value": 500,
+      "portfolio_value": 510,
+      "collateral_value": 500,
+      "initial_margin": 50,
+      "initial_margin_without_orders": 40,
+      "maintenance_margin": 25,
+      "pnl": 10,
+      "unrealized_funding": 0,
+      "total_unrealized": 10,
+      "total_unrealized_as_margin": 10,
+      "margin_equity": 510,
+      "available_margin": 460,
+      "effective_leverage": 2
+    },
+    "isolated": []
+  }
+}

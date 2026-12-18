@@ -1,0 +1,12 @@
+> {"method":"cancel_all","params":{"asset_class":"derivatives","token":"123"},"req_id":"|1|"}
+=
+{
+    "method": "cancel_all",
+    "req_id": |1|,
+    "result": {
+        "count": 3
+    },
+    "success": true,
+    "time_in": "2026-03-12T10:15:30.001Z",
+    "time_out": "2026-03-12T10:15:30.002Z"
+}

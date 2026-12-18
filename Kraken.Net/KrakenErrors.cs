@@ -4,6 +4,25 @@ namespace Kraken.Net
 {
     internal static class KrakenErrors
     {
+
+        public static ErrorMapping UnifiedMapping = new ErrorMapping(
+            [
+            ],
+            [
+                new ErrorEvaluator("Subscription", (code, msg) => {
+                    if(string.IsNullOrEmpty(msg))
+                        return new ErrorInfo(ErrorType.Unknown, false, "Unknown error", code);
+
+                    if (msg!.StartsWith("Unknown symbol"))
+                        return new ErrorInfo(ErrorType.UnknownSymbol, false, "Unknown symbol", code);
+
+                    if (msg!.StartsWith("Invalid arguments"))
+                        return new ErrorInfo(ErrorType.InvalidParameter, false, "Invalid parameters", code);
+
+                    return new ErrorInfo(ErrorType.Unknown, false, msg!, code);
+                })
+            ]);
+
         public static ErrorMapping SpotMapping = new ErrorMapping([],
             [
                 new ErrorEvaluator("EGeneral", (code, msg) => {

@@ -1,0 +1,24 @@
+> {"method":"subscribe","params":{"channel":"positions","asset_class":"derivatives","token":"123"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"positions","asset_class":"derivatives"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "positions",
+  "asset_class": "derivatives",
+  "type": "snapshot",
+  "data": {
+    "time": "2026-03-12T10:15:30.123Z",
+    "futures": [
+      {
+        "tradeable": "PF_ETHUSD",
+        "size": 2,
+        "entry_price": 1990,
+        "mark_price": 2000,
+        "index_price": 1999,
+        "fill_time": "2026-03-12T10:15:30.123Z",
+        "pnl": 20,
+        "pnl_currency": "USD"
+      }
+    ],
+    "options": []
+  }
+}

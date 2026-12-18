@@ -32,18 +32,25 @@ namespace Kraken.Net
         /// </summary>
         public string FuturesSocketBaseAddress { get; }
 
+        /// <summary>
+        /// Unified Socket client address
+        /// </summary>
+        public string UnifiedSocketBaseAddress { get; }
+
         internal KrakenEnvironment(string name,
             string spotRestBaseAddress,
             string spotSocketPublicAddress,
             string spotSocketPrivateAddress,
             string futuresRestBaseAddress,
-            string futuresSocketBaseAddress) : base(name)
+            string futuresSocketBaseAddress,
+            string unifiedSocketAddress) : base(name)
         {
             SpotRestBaseAddress = spotRestBaseAddress;
             SpotSocketPublicAddress = spotSocketPublicAddress;
             SpotSocketPrivateAddress = spotSocketPrivateAddress;
             FuturesRestBaseAddress = futuresRestBaseAddress;
             FuturesSocketBaseAddress = futuresSocketBaseAddress;
+            UnifiedSocketBaseAddress = unifiedSocketAddress;
         }
 
         /// <summary>
@@ -81,25 +88,20 @@ namespace Kraken.Net
                                    KrakenApiAddresses.Default.SpotSocketPublicAddress,
                                    KrakenApiAddresses.Default.SpotSocketPrivateAddress,
                                    KrakenApiAddresses.Default.FuturesRestClientAddress,
-                                   KrakenApiAddresses.Default.FuturesSocketClientAddress);
+                                   KrakenApiAddresses.Default.FuturesSocketClientAddress,
+                                   KrakenApiAddresses.Default.UnifiedSocketClientAddress);
 
         /// <summary>
         /// Create a custom environment
         /// </summary>
-        /// <param name="name"></param>
-        /// <param name="spotRestAddress"></param>
-        /// <param name="spotSocketPublicAddress"></param>
-        /// <param name="spotSocketPrivateAddress"></param>
-        /// <param name="futuresRestAddress"></param>
-        /// <param name="futuresSocketAddress"></param>
-        /// <returns></returns>
         public static KrakenEnvironment CreateCustom(
                         string name,
                         string spotRestAddress,
                         string spotSocketPublicAddress,
                         string spotSocketPrivateAddress,
                         string futuresRestAddress,
-                        string futuresSocketAddress)
-            => new KrakenEnvironment(name, spotRestAddress, spotSocketPublicAddress, spotSocketPrivateAddress, futuresRestAddress, futuresSocketAddress);
+                        string futuresSocketAddress,
+                        string unifiedSocketAddress)
+            => new KrakenEnvironment(name, spotRestAddress, spotSocketPublicAddress, spotSocketPrivateAddress, futuresRestAddress, futuresSocketAddress, unifiedSocketAddress);
     }
 }

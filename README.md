@@ -151,6 +151,7 @@ CryptoExchange.Net also provides [shared access to different exchange APIs](http
 |Bitget|[JKorf/Bitget.Net](https://github.com/JKorf/Bitget.Net)|[![Nuget version](https://img.shields.io/nuget/v/JK.Bitget.net.svg?style=flat-square)](https://www.nuget.org/packages/JK.Bitget.Net)|
 |Bitstamp|[JKorf/Bitstamp.Net](https://github.com/JKorf/Bitstamp.Net)|[![Nuget version](https://img.shields.io/nuget/v/Bitstamp.Net.svg?style=flat-square)](https://www.nuget.org/packages/Bitstamp.Net)|
 |Bitunix|[JKorf/Bitunix.Net](https://github.com/JKorf/Bitunix.Net)|[![Nuget version](https://img.shields.io/nuget/v/Bitunix.Net.svg?style=flat-square)](https://www.nuget.org/packages/Bitunix.Net)|
+|Bitvavo|[JKorf/Bitvavo.Net](https://github.com/JKorf/Bitvavo.Net)|[![Nuget version](https://img.shields.io/nuget/v/JKorf.Bitvavo.Net.svg?style=flat-square)](https://www.nuget.org/packages/JKorf.Bitvavo.Net)|
 |BloFin|[JKorf/BloFin.Net](https://github.com/JKorf/BloFin.Net)|[![Nuget version](https://img.shields.io/nuget/v/BloFin.net.svg?style=flat-square)](https://www.nuget.org/packages/BloFin.Net)|
 |Bybit|[JKorf/Bybit.Net](https://github.com/JKorf/Bybit.Net)|[![Nuget version](https://img.shields.io/nuget/v/Bybit.net.svg?style=flat-square)](https://www.nuget.org/packages/Bybit.Net)|
 |Coinbase|[JKorf/Coinbase.Net](https://github.com/JKorf/Coinbase.Net)|[![Nuget version](https://img.shields.io/nuget/v/JKorf.Coinbase.Net.svg?style=flat-square)](https://www.nuget.org/packages/JKorf.Coinbase.Net)|
@@ -246,6 +247,29 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 8.12.0 - 17 Dec 2026
+    * Updated CryptoExchange.Net to v13.9.0
+    * Updated Shared API implementations to Lazy to reduce overhead when not used
+
+* Version 8.11.0 - 15 Dec 2026
+    * Updated CryptoExchange.Net to version 13.8.0
+    * Added UnifiedApi websocket implementation of the Unified websocket API
+    * Added Strategy endpoints to REST SpotApi
+    * Added Delisted to AssetStatus Enum
+    * Added SyntheticPair to AssetClass Enum
+    * Added BrokerId option to client options
+    * Added XNO to NANO to AssetAliases
+    * Updated SpotApi.Trading.GetUserTradesAsync parameters
+    * Updated SpotApi.Account.GetLedgerInfoAsync endpoint parameters
+
+* Version 8.10.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added Spot Shared API SubscribeIncrementalOrderBookOptions implementations
+    * Added Futures Shared API SubscribeIncrementalOrderBookOptions implementations
+    * Added KrakenClientOrderBookFactory and IClientOrderBookFactory DI service
+    * Updated default Shared API order book limits to the max available limit
+    * Removed deprecated FuturesApi WithdrawToSpotWalletAsync method, use TransferAsync instead
+
 * Version 8.9.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Added Futures liquidation ledger types

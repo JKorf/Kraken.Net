@@ -29,6 +29,11 @@
         public string FuturesSocketClientAddress { get; set; } = "";
 
         /// <summary>
+        /// Unified socket client address
+        /// </summary>
+        public string UnifiedSocketClientAddress { get; set; } = "";
+
+        /// <summary>
         /// The default addresses to connect to the Kraken.com API
         /// </summary>
         public static KrakenApiAddresses Default = new KrakenApiAddresses
@@ -38,7 +43,9 @@
             SpotSocketPrivateAddress = "wss://ws-auth.kraken.com/",
 
             FuturesRestClientAddress = "https://futures.kraken.com",
-            FuturesSocketClientAddress = "wss://futures.kraken.com/"
+            FuturesSocketClientAddress = "wss://futures.kraken.com/",
+
+            UnifiedSocketClientAddress = "wss://uws.kraken.com/"
         };
     }
 }

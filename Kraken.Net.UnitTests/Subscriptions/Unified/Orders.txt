@@ -1,0 +1,21 @@
+> {"method":"subscribe","params":{"channel":"executions","asset_class":"spot","token":"123"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"executions","asset_class":"spot"},"success":true,"req_id":|1|}
+=
+{
+  "channel": "executions",
+  "asset_class": "spot",
+  "type": "update",
+  "data": [
+    {
+      "order_id": "O123",
+      "symbol": "ETH/USDT",
+      "order_qty": 2,
+      "exec_type": "new",
+      "side": "buy",
+      "order_type": "limit",
+      "limit_price": 2000,
+      "order_status": "new",
+      "timestamp": "2026-03-12T10:15:30.123Z"
+    }
+  ]
+}

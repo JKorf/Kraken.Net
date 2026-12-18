@@ -13,4 +13,10 @@
         [JsonPropertyName("params")]
         public T Parameters { get; set; } = default!;
     }
+
+    internal class KrakenUnifiedSocketRequest : KrakenSocketRequestV2
+    {
+        [JsonPropertyName("params")]
+        public Parameters Parameters { get; set; } = default!;
+    }
 }
