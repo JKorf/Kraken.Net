@@ -97,6 +97,8 @@ namespace Kraken.Net.UnitTests
             var tester = new SocketSubscriptionValidator<KrakenSocketClient>(client, "Subscriptions/Unified", "wss://localhost/v2/public", "data");
             await tester.ValidateAsync<KrakenUnifiedTickerUpdate[]>(
                 (client, handler) => client.UnifiedApi.ExchangeData.SubscribeToTickerUpdatesAsync(Enums.SymbolClass.Spot, "ETH/USDT", handler), "Ticker");
+            await tester.ValidateAsync<KrakenUnifiedTickerUpdate[]>(
+                (client, handler) => client.UnifiedApi.ExchangeData.SubscribeToTickerUpdatesAsync(Enums.SymbolClass.Derivatives, "PF_CHFUSD", handler), "DerivativesTicker");
             await tester.ValidateAsync<KrakenUnifiedOrderBookUpdate[]>(
                 (client, handler) => client.UnifiedApi.ExchangeData.SubscribeToOrderBookUpdatesAsync(Enums.SymbolClass.Spot, "ETH/USDT", handler, 10), "Book");
             await tester.ValidateAsync<KrakenUnifiedKlineUpdate[]>(

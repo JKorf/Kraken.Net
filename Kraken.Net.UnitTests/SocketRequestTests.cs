@@ -39,6 +39,9 @@ namespace Kraken.Net.UnitTests
 
             await tester.ValidateAsync(CreateClient(), client => client.UnifiedApi.Trading.PlaceOrderAsync(
                 SymbolClass.Spot, "ETH/USDT", OrderSide.Buy, OrderType.Limit, 1.5m, price: 2000, clientOrderId: "client-123"), "PlaceOrder");
+            await tester.ValidateAsync(CreateClient(), client => client.UnifiedApi.Trading.PlaceOrderAsync(
+                SymbolClass.Derivatives, "PF_XBTUSD", OrderSide.Sell, OrderType.Limit, 0.0001m, price: 50000,
+                timeInForce: TimeInForce.IOC, reduceOnly: true, clientOrderId: "6d1b345e-2821-40e2-ad83-4ecb18a06876"), "DerivativesLimit");
             await tester.ValidateAsync(CreateClient(), client => client.UnifiedApi.Trading.EditOrderAsync(
                 SymbolClass.Spot, "OLUMT4-UTEGU-ZYM7E9", null, price: 2010), "EditOrder");
             await tester.ValidateAsync(CreateClient(), client => client.UnifiedApi.Trading.CancelOrderAsync(
@@ -49,6 +52,10 @@ namespace Kraken.Net.UnitTests
                 SymbolClass.Derivatives), "CancelAllOrders");
             await tester.ValidateAsync(CreateClient(), client => client.UnifiedApi.Trading.CancelAllOrdersAfterAsync(
                 SymbolClass.Spot, TimeSpan.FromSeconds(60)), "CancelAllOrdersAfter");
+            await tester.ValidateAsync(CreateClient(), client => client.UnifiedApi.Trading.SetLeverageAsync(
+                "PF_XBTUSD", 5m), "FixedLeverage");
+            await tester.ValidateAsync(CreateClient(), client => client.UnifiedApi.Trading.SetLeverageAsync(
+                "PF_XBTUSD", null), "CrossMargin");
         }
 
         [Test]

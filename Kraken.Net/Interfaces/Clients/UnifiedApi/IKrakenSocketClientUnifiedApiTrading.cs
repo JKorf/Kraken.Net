@@ -174,6 +174,23 @@ namespace Kraken.Net.Interfaces.Clients.UnifiedApi
            );
 
         /// <summary>
+        /// Set the leverage preference for a derivatives market
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://docs.kraken.com/exchange/api-reference/unified-ws/set_preference" /><br />
+        /// Endpoint:<br />
+        /// WS /v2/private
+        /// </para>
+        /// </summary>
+        /// <param name="symbol">Derivatives market identifier</param>
+        /// <param name="maxLeverage">Fixed leverage, or null to restore cross margin</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<QueryResult<KrakenUnifiedPreferenceResult>> SetLeverageAsync(
+            string symbol,
+            decimal? maxLeverage,
+            CancellationToken ct = default);
+
+        /// <summary>
         /// Subscribe to user order and trade updates
         /// <para>
         /// Docs:<br />

@@ -50,20 +50,9 @@ namespace Kraken.Net.Clients.MessageHandlers
 
                 Fields = [
                     new PropertyFieldReference("channel").WithEqualConstraint("executions"),
-                    new PropertyFieldReference("asset_class"),
-                    new PropertyFieldReference("exec_type"){ Depth = 3 }.WithNotEqualConstraint("trade")
+                    new PropertyFieldReference("asset_class")
                 ],
                 TypeIdentifierCallback = x => x.FieldValue("channel")! + x.FieldValue("asset_class")!
-            },
-
-             new MessageTypeDefinition {
-
-                Fields = [
-                    new PropertyFieldReference("channel").WithEqualConstraint("executions"),
-                    new PropertyFieldReference("asset_class"),
-                    new PropertyFieldReference("exec_type"){ Depth = 3 }.WithEqualConstraint("trade")
-                ],
-                TypeIdentifierCallback = x => x.FieldValue("channel")! + x.FieldValue("asset_class")! + x.FieldValue("exec_type")!
             },
 
              new MessageTypeDefinition {

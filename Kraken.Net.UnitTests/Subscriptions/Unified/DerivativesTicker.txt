@@ -1,0 +1,4 @@
+> {"method":"subscribe","params":{"channel":"ticker","asset_class":"derivatives","symbol":["PF_CHFUSD"]},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"ticker","symbol":"PF_CHFUSD"},"success":true,"req_id":|1|}
+=
+{"channel":"ticker","type":"snapshot","data":[{"symbol":"PF_CHFUSD","timestamp":"2026-12-19T16:43:05.005040815Z","volume":0,"volume_quote":0.000000000000000000,"suspended":false,"bid":1.10000,"ask":1.30000,"mark":1.14613015903,"premium":4.438400,"bid_qty":776,"ask_qty":862,"open_interest":147.00000000000,"funding_rate":0.000000000000000000,"funding_rate_prediction":0.000000000000000000,"relative_funding_rate":0.000000000000000000,"relative_funding_rate_prediction":0.000000,"trades":0,"next_funding_rate_time":"2026-12-19T17:00:00.000000000Z"}]}
