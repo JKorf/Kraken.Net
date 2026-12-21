@@ -44,6 +44,11 @@ namespace Kraken.Net.Objects.Models.Socket.Unified
         [JsonPropertyName("cum_qty")]
         public decimal? QuantityFilled { get; set; }
         /// <summary>
+        /// ["<c>remaining_qty</c>"] Unfilled quantity on a derivatives order
+        /// </summary>
+        [JsonPropertyName("remaining_qty")]
+        public decimal? QuantityRemaining { get; set; }
+        /// <summary>
         /// ["<c>display_qty</c>"] Display quantity for iceberg orders
         /// </summary>
         [JsonPropertyName("display_qty")]

@@ -82,7 +82,8 @@ namespace Kraken.Net.Objects.Sockets.Subscriptions.Unified
                     Parameters = new KrakenSocketUnifiedRequest
                     {
                         Channel = "margin",
-                        Class = _class
+                        Class = _class,
+                        Token = TokenLease!.Token.Token
                     }
                 }, Authenticated)
             {

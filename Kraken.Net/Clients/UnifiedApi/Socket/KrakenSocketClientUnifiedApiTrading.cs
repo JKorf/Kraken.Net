@@ -81,7 +81,7 @@ namespace Kraken.Net.Clients.UnifiedApi
             parameters.Add("order_qty", quantity);
             parameters.Add("limit_price", price);
             parameters.Add("limit_price_type", priceType);
-            parameters.Add("time_in_force", timeInForce);
+            parameters.Add("time_in_force", EnumConverter.GetString(timeInForce)?.ToLower(CultureInfo.InvariantCulture));
             parameters.Add("margin", margin);
             parameters.Add("post_only", postOnly);
             parameters.Add("reduce_only", reduceOnly);
@@ -316,6 +316,46 @@ namespace Kraken.Net.Clients.UnifiedApi
             var result = await _client.QueryInternalAsync(_client.BaseAddress.AppendPath("/v2/private"), query, ct).ConfigureAwait(false);
             if (!result.Success)
                 return QueryResult.Fail<KrakenUnifiedCancelAfterResult>(_client.Exchange, result.Error);
+
+            return QueryResult.Ok(result, result.Data.Result);
+        }
+
+        #endregion
+
+        #region Set Preference
+
+        /// <inheritdoc />
+        public async Task<QueryResult<KrakenUnifiedPreferenceResult>> SetLeverageAsync(
+            string symbol,
+            decimal? maxLeverage,
+            CancellationToken ct = default)
+        {
+            var leaseResult = await _client.TokenManager.AcquireAsync(new TokenScope(
+                    KrakenExchange.Metadata.Id,
+                    _client.EnvironmentName,
+                    "Unified",
+                    _client.ApiCredentials!.Spot!.Key), ct).ConfigureAwait(false);
+            if (!leaseResult.Success)
+                return QueryResult.Fail<KrakenUnifiedPreferenceResult>(_client.Exchange, leaseResult.Error);
+
+            var lease = leaseResult.Data;
+            await using var _ = lease.ConfigureAwait(false);
+            var parameters = new Parameters(KrakenExchange._unifiedSocketSerializationSettings);
+            parameters.Add("asset_class", SymbolClass.Derivatives);
+            parameters.Add("leverage_mode", new KrakenUnifiedLeverageMode { Symbol = symbol, MaxLeverage = maxLeverage });
+            parameters.Add("token", lease.Token.Token);
+
+            var queryRequest = new KrakenUnifiedSocketRequest
+            {
+                RequestId = ExchangeHelpers.NextId(),
+                Method = "set_preference",
+                Parameters = parameters
+            };
+
+            var query = new KrakenUnifiedQuery<KrakenUnifiedPreferenceResult>(_client, queryRequest, true);
+            var result = await _client.QueryInternalAsync(_client.BaseAddress.AppendPath("/v2/private"), query, ct).ConfigureAwait(false);
+            if (!result.Success)
+                return QueryResult.Fail<KrakenUnifiedPreferenceResult>(_client.Exchange, result.Error);
 
             return QueryResult.Ok(result, result.Data.Result);
         }
