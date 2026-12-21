@@ -118,7 +118,8 @@ namespace Kraken.Net.Clients.FuturesApi
         /// <inheritdoc />
         public async Task<HttpResult<KrakenFuturesTicker>> GetTickerAsync(string symbol, CancellationToken ct = default)
         {
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "derivatives/api/v3/tickers/" + symbol, KrakenExchange.RateLimiter.FuturesApi, 1, false);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "derivatives/api/v3/tickers/" + symbol, 
+                KrakenExchange.RateLimiter.FuturesApi, 1, false, cacheDefinition: false);
             return await _baseClient.SendAsync<KrakenFuturesTickerResult, KrakenFuturesTicker>(request, null, ct).ConfigureAwait(false);
         }
 
@@ -152,7 +153,8 @@ namespace Kraken.Net.Clients.FuturesApi
             parameters.Add("from", DateTimeConverter.ConvertToSeconds(startTime));
             parameters.Add("to", DateTimeConverter.ConvertToSeconds(endTime));
 
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, $"api/charts/v1/{EnumConverter.GetString(tickType)}/{symbol}/{EnumConverter.GetString(interval)}", KrakenExchange.RateLimiter.FuturesApi, 1, false);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, $"api/charts/v1/{EnumConverter.GetString(tickType)}/{symbol}/{EnumConverter.GetString(interval)}",
+                KrakenExchange.RateLimiter.FuturesApi, 1, false, cacheDefinition: false);
             return await _baseClient.SendRawAsync<KrakenFuturesKlines>(request, parameters, ct).ConfigureAwait(false);
         }
 
