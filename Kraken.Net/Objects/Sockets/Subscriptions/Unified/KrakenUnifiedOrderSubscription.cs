@@ -48,43 +48,54 @@ namespace Kraken.Net.Objects.Sockets.Subscriptions.Unified
 
         private CallResult HandleExecutions(SocketConnection connection, DateTime time, string? originalData, KrakenUnifiedSocketUpdate<KrakenUnifiedUserTradeUpdate[]> message)
         {
-            // One execution message can carry both open orders and recent trades. Keep their wire order.
-            var snapshot = message.Type == "snapshot";
-            var rows = message.Data;
-            for (var start = 0; start < rows.Length;)
+            var updateType = message.Type == "snapshot" ? SocketUpdateType.Snapshot : SocketUpdateType.Update;
+
+            // Kraken can interleave orders and trades in one message. Group only adjacent entries
+            // so an order, two trades and another order reach the handlers in three callbacks.
+            var start = 0;
+            while (start < message.Data.Length)
             {
-                var trade = rows[start].OrderEventType == OrderEventType.Trade;
-                var timestamp = rows[start].Timestamp;
-                var end = start + 1;
-                while (end < rows.Length && (rows[end].OrderEventType == OrderEventType.Trade) == trade)
-                {
-                    if (rows[end].Timestamp > timestamp)
-                        timestamp = rows[end].Timestamp;
-                    end++;
-                }
-
+                var (batch, isTrade, timestamp) = GetNextBatch(message.Data, start);
                 _client.UpdateTimeOffset(timestamp);
-
-                var batch = rows;
-                if (end - start != rows.Length)
-                {
-                    batch = new KrakenUnifiedUserTradeUpdate[end - start];
-                    Array.Copy(rows, start, batch, 0, batch.Length);
-                }
 
                 var update = new DataEvent<KrakenUnifiedUserTradeUpdate[]>(_client.Exchange, batch, time, originalData)
                     .WithStreamId(message.Channel)
                     .WithSymbol(batch[0].Symbol)
                     .WithDataTimestamp(timestamp, _client.GetTimeOffset())
-                    .WithUpdateType(snapshot ? SocketUpdateType.Snapshot : SocketUpdateType.Update);
-                if (trade)
+                    .WithUpdateType(updateType);
+
+                if (isTrade)
                     _userTradeHandler(update);
                 else
                     _orderHandler(update.ToType<KrakenUnifiedOrderUpdate[]>(batch));
 
-                start = end;
+                start += batch.Length;
             }
+
             return CallResult.Ok();
+        }
+
+        private static (KrakenUnifiedUserTradeUpdate[] Batch, bool IsTrade, DateTime Timestamp) GetNextBatch(
+            KrakenUnifiedUserTradeUpdate[] executions, int start)
+        {
+            var isTrade = executions[start].OrderEventType == OrderEventType.Trade;
+            var latestTimestamp = executions[start].Timestamp;
+            var end = start + 1;
+            while (end < executions.Length)
+            {
+                var next = executions[end];
+                var nextIsTrade = next.OrderEventType == OrderEventType.Trade;
+                if (nextIsTrade != isTrade)
+                    break;
+
+                if (next.Timestamp > latestTimestamp)
+                    latestTimestamp = next.Timestamp;
+                end++;
+            }
+
+            var count = end - start;
+            var batch = count == executions.Length ? executions : executions.AsSpan(start, count).ToArray();
+            return (batch, isTrade, latestTimestamp);
         }
 
         protected override Query? GetSubQuery(SocketConnection connection)
