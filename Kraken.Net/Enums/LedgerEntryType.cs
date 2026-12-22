@@ -137,6 +137,11 @@ namespace Kraken.Net.Enums
         /// ["<c>derivativesfuturespartialliquidation</c>"] Futures partial liquidation
         /// </summary>
         [Map("derivativesfuturespartialliquidation")]
-        DerivativesFuturesPartialLiquidation
+        DerivativesFuturesPartialLiquidation,
+        /// <summary>
+        /// ["<c>collateralconversion</c>"] Automatic collateral conversion that covers a negative balance
+        /// </summary>
+        [Map("collateralconversion")]
+        CollateralConversion
     }
 }

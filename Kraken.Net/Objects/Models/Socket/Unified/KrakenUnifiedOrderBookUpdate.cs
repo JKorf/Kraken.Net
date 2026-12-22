@@ -35,7 +35,7 @@
     /// <summary>
     /// Order book item
     /// </summary>
-    public record KrakenUnifiedOrderBookItem
+    public record KrakenUnifiedOrderBookItem : ISymbolOrderBookEntry
     {
         /// <summary>
         /// ["<c>qty</c>"] Quantity

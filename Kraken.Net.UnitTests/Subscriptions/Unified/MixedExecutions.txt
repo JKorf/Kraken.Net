@@ -1,0 +1,9 @@
+> {"method":"subscribe","params":{"channel":"executions","asset_class":"derivatives","token":"123"},"req_id":"|1|"}
+< {"method":"subscribe","result":{"channel":"executions","asset_class":"derivatives"},"success":true,"req_id":|1|}
+=
+{"channel":"executions","asset_class":"derivatives","type":"snapshot","data":[
+  {"exec_type":"new","order_id":"first","symbol":"PF_XBTUSD","timestamp":"2026-12-19T10:00:00Z"},
+  {"exec_type":"trade","order_id":"filled","exec_id":"fill-1","symbol":"PF_XBTUSD","timestamp":"2026-12-19T10:00:01Z"},
+  {"exec_type":"trade","order_id":"filled","exec_id":"fill-2","symbol":"PF_XBTUSD","timestamp":"2026-12-19T10:00:02Z"},
+  {"exec_type":"new","order_id":"last","symbol":"PF_XBTUSD","timestamp":"2026-12-19T10:00:03Z"}
+]}

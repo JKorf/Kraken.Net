@@ -31,6 +31,7 @@ namespace Kraken.Net.Converters
     [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenUnifiedOrderId>))]
     [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenUnifiedCancelResult>))]
     [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenUnifiedCancelAfterResult>))]
+    [JsonSerializable(typeof(KrakenSocketResponseV2<KrakenUnifiedPreferenceResult>))]
 
     [JsonSerializable(typeof(KrakenResult<KrakenStrategyId>))]
     [JsonSerializable(typeof(KrakenResult<KrakenOpenStrategies>))]

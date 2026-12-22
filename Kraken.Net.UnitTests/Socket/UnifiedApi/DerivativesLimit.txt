@@ -1,0 +1,13 @@
+> {"method":"add_order","params":{"asset_class":"derivatives","symbol":"PF_XBTUSD","side":"sell","order_type":"limit","order_qty":0.0001,"limit_price":50000,"time_in_force":"ioc","reduce_only":true,"cl_ord_id":"6d1b345e-2821-40e2-ad83-4ecb18a06876","token":"123"},"req_id":"|1|"}
+=
+{
+    "method": "add_order",
+    "req_id": |1|,
+    "result": {
+        "order_id": "71bbade2-1400-4b89-8953-83e4e6f090e1",
+        "cl_ord_id": "6d1b345e-2821-40e2-ad83-4ecb18a06876"
+    },
+    "success": true,
+    "time_in": "2026-03-12T10:15:30.001Z",
+    "time_out": "2026-03-12T10:15:30.002Z"
+}

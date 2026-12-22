@@ -12,6 +12,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Kraken.Net.UnitTests
@@ -97,6 +98,8 @@ namespace Kraken.Net.UnitTests
             var tester = new SocketSubscriptionValidator<KrakenSocketClient>(client, "Subscriptions/Unified", "wss://localhost/v2/public", "data");
             await tester.ValidateAsync<KrakenUnifiedTickerUpdate[]>(
                 (client, handler) => client.UnifiedApi.ExchangeData.SubscribeToTickerUpdatesAsync(Enums.SymbolClass.Spot, "ETH/USDT", handler), "Ticker");
+            await tester.ValidateAsync<KrakenUnifiedTickerUpdate[]>(
+                (client, handler) => client.UnifiedApi.ExchangeData.SubscribeToTickerUpdatesAsync(Enums.SymbolClass.Derivatives, "PF_CHFUSD", handler), "DerivativesTicker");
             await tester.ValidateAsync<KrakenUnifiedOrderBookUpdate[]>(
                 (client, handler) => client.UnifiedApi.ExchangeData.SubscribeToOrderBookUpdatesAsync(Enums.SymbolClass.Spot, "ETH/USDT", handler, 10), "Book");
             await tester.ValidateAsync<KrakenUnifiedKlineUpdate[]>(
@@ -144,6 +147,32 @@ namespace Kraken.Net.UnitTests
             var tester = new SocketSubscriptionValidator<KrakenSocketClient>(client, "Subscriptions/Unified", "wss://localhost/v2/private", "data");
             await tester.ValidateAsync<KrakenUnifiedUserTradeUpdate[]>(
                 (client, handler) => client.UnifiedApi.Trading.SubscribeToOrderUpdatesAsync(Enums.SymbolClass.Spot, _ => { }, handler), "UserTrades");
+        }
+
+        [Test]
+        public async Task UnifiedExecutionsPreserveOrderAndTradeBatches()
+        {
+            using var client = CreateUnifiedClient();
+            var tester = new SocketSubscriptionValidator<KrakenSocketClient>(client, "Subscriptions/Unified", "wss://localhost/v2/private", "data");
+            var batches = new List<(string Handler, string Ids, SocketUpdateType? Type)>();
+
+            // The validator expects a single callback for the entire snapshot. Check all three batches from this synthetic message below.
+            await tester.ValidateAsync<KrakenUnifiedUserTradeUpdate[]>(
+                (client, handler) => client.UnifiedApi.Trading.SubscribeToOrderUpdatesAsync(Enums.SymbolClass.Derivatives,
+                    orders => batches.Add(("orders", string.Join(",", orders.Data.Select(x => x.OrderId)), orders.UpdateType)),
+                    trades =>
+                    {
+                        batches.Add(("trades", string.Join(",", trades.Data.Select(x => x.ExecutionId)), trades.UpdateType));
+                        handler(trades);
+                    }),
+                "MixedExecutions", skipUpdateValidation: true);
+
+            Assert.That(batches, Is.EqualTo(new (string, string, SocketUpdateType?)[]
+            {
+                ("orders", "first", SocketUpdateType.Snapshot),
+                ("trades", "fill-1,fill-2", SocketUpdateType.Snapshot),
+                ("orders", "last", SocketUpdateType.Snapshot)
+            }));
         }
 
         [Test]

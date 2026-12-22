@@ -1,0 +1,3 @@
+> {"method":"set_preference","params":{"asset_class":"derivatives","leverage_mode":{"symbol":"PF_XBTUSD","max_leverage":null},"token":"123"},"req_id":"|1|"}
+=
+{"method":"set_preference","req_id":|1|,"success":true,"result":{"leverage_mode":{"symbol":"PF_XBTUSD","max_leverage":null}},"time_in":"2026-12-19T10:00:00.001Z","time_out":"2026-12-19T10:00:00.002Z"}

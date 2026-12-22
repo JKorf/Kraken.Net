@@ -7,10 +7,10 @@
     public record KrakenPageData
     {
         /// <summary>
-        /// ["<c>count</c>"] Total number of records
+        /// ["<c>count</c>"] Total number of records, null for cursor pagination
         /// </summary>
         [JsonPropertyName("count")]
-        public int Count { get; set; }
+        public int? Count { get; set; }
     }
 
     /// <summary>
@@ -81,6 +81,12 @@
         /// </summary>
         [JsonPropertyName("ledger")]
         public Dictionary<string, KrakenLedgerEntry> Ledger { get; set; } = new Dictionary<string, KrakenLedgerEntry>();
+
+        /// <summary>
+        /// ["<c>cursor</c>"] Cursor
+        /// </summary>
+        [JsonPropertyName("cursor")]
+        public KrakenCursor? Cursor { get; set; }
     }
 
     /// <summary>

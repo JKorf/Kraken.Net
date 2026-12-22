@@ -193,6 +193,51 @@ false
       "tags": [],
       "tradfi": false,
       "mtf": false
+    },
+    {
+      "symbol": "PF_ATOMUSD",
+      "type": "flexible_futures",
+      "tickSize": 0.001,
+      "contractSize": 1,
+      "tradeable": true,
+      "impactMidSize": 3500.0,
+      "maxPositionSize": 1200000.0,
+      "openingDate": "2022-03-22T14:23:24Z",
+      "marginLevels": [
+        {
+          "numNonContractUnits": 0.0,
+          "initialMargin": 0.02,
+          "maintenanceMargin": 0.01
+        },
+        {
+          "numNonContractUnits": 500000.0,
+          "initialMargin": 0.04,
+          "maintenanceMargin": 0.02
+        }
+      ],
+      "fundingRateCoefficient": 8,
+      "maxRelativeFundingRate": 0.005,
+      "isin": "GB00BQ84JS69",
+      "contractValueTradePrecision": 1,
+      "postOnly": false,
+      "suspended": false,
+      "feeScheduleUid": "723888f7-0a8e-4183-8648-f920a22339e3",
+      "mtf": true,
+      "base": "ATOM",
+      "quote": "USD",
+      "pair": "ATOM:USD",
+      "retailMarginLevels": [
+        {
+          "numNonContractUnits": 0.0,
+          "initialMargin": 0.02,
+          "maintenanceMargin": 0.01
+        }
+      ],
+      "category": "DeFi",
+      "makerProtectionMillis": 20,
+      "tags": [],
+      "tradfi": false,
+      "isExpired": false
     }
   ],
   "result": "success",
