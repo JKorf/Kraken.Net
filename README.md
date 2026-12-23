@@ -247,6 +247,11 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 8.13.0 - 23 Dec 2026
+    * Added Unified WebSocket SetLeverageAsync query 
+    * Fixed Unified WebSocket execution handling
+    * Fixed issue in GetUserTradesAsync cursor pagination
+
 * Version 8.12.0 - 17 Dec 2026
     * Updated CryptoExchange.Net to v13.9.0
     * Updated Shared API implementations to Lazy to reduce overhead when not used
